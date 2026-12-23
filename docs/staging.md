@@ -83,6 +83,82 @@ pnpm dlx vercel alias set $previewUrl $stagingHost --scope $scope
 
 Open the staging alias in a signed-out browser and verify it requires Vercel access before inviting testers. Confirm the build log reports both environment and browser credential audits passing. Open the returned deployment through the alias for Auth testing. [Vercel project linking](https://vercel.com/docs/cli/project-linking) · [Preview deployments](https://vercel.com/docs/cli/deploy)
 
+## Practice bot rollout after approval
+
+Use this section to add the practice bot to a hosted project that already runs the app. Follow the order: database, key, bot, then app. The current app keeps working after the database step because the two practice migrations only add tables and functions, and replace `purge_expired_data()`.
+
+**Know which project you are changing.** Each block below uses `$ref`. Copy it from **Project Settings → General** in the Supabase dashboard. If real visitors already use that project, it is production, whatever its name is. Create a separate staging project first, using [Owner setup](#owner-setup).
+
+### 1. Check the target and make a backup
+
+Start Docker Desktop. Use a clean checkout of `feat/volunteer-practice-bot`. The backup contains private user data, so keep it outside the repository and do not share it.
+
+```powershell
+$ref = 'REPLACE_WITH_PROJECT_REF'
+pnpm dlx supabase@2.122.1 login
+pnpm dlx supabase@2.122.1 link --project-ref $ref
+if ((Get-Content -Raw supabase/.temp/project-ref).Trim() -cne $ref) { throw 'Unexpected linked project' }
+$backup = Join-Path $HOME "supabase-backup-$ref"
+New-Item -ItemType Directory -Force $backup | Out-Null
+pnpm dlx supabase@2.122.1 db dump --linked -f "$backup/schema.sql"
+pnpm dlx supabase@2.122.1 db dump --linked --data-only --use-copy -f "$backup/data.sql"
+pnpm dlx supabase@2.122.1 migration list --linked
+pnpm dlx supabase@2.122.1 db push --linked --skip-vault --dry-run
+```
+
+Check that both backup files exist and are not empty. If the project already has the current app, the dry run must list exactly these two files:
+
+- `20261223000000_training.sql`
+- `20261224000000_training_repeat_and_retention.sql`
+
+A new, empty project lists all eight files. **Stop if you see anything else.** Older files in the list can mean the SQL was pasted by hand and never recorded. Running them again would fail.
+
+### 2. Update the database
+
+```powershell
+pnpm dlx supabase@2.122.1 db push --linked --skip-vault
+pnpm dlx supabase@2.122.1 migration list --linked
+```
+
+Every migration should now show in both the local and remote columns.
+
+### 3. Save the Gemini key
+
+In the Supabase dashboard, open **Edge Functions → Secrets**. The secret name must be exactly `GEMINI_API_KEY`. The bot does not read any other name, such as `production`. Paste the key as the value. Never put it in Vercel, Git, or a chat message. Then check the name. This command does not show the key itself:
+
+```powershell
+pnpm dlx supabase@2.122.1 secrets list --project-ref $ref
+```
+
+Without this secret the bot still works, but volunteers mark every answer themselves. Projects that use the same Google project share its free daily limit.
+
+### 4. Upload the bot
+
+Docker must be running. Do not add `--use-api`, because it leaves out the question files.
+
+```powershell
+pnpm dlx supabase@2.122.1 functions deploy training-bot --project-ref $ref
+```
+
+### 5. Deploy the app and test
+
+Check that the Vercel **Preview** variables point to the same Supabase project. Then follow [Preview deployment commands](#preview-deployment-commands-after-approval). Use test accounts only:
+
+- [ ] An admin assigns practice to two volunteers at once, one time in English and one time in Urdu.
+- [ ] A volunteer starts the practice and answers. The bot marks the answer and asks a follow-up. If it always asks the volunteer to mark the answer, check the secret name and the function logs.
+- [ ] The volunteer finishes. The score shows for the volunteer and the admin.
+- [ ] "Practise again" works twice, then shows the limit message.
+- [ ] A visitor account cannot open a practice link.
+- [ ] Normal visitor chats still work.
+
+### 6. Turn on the daily cleanup
+
+Practice chats are deleted after 90 days only when the daily job runs. The same job also deletes old real chats and reports, so approve it separately. Follow [Retention operations](../supabase/operations/README.md#daily-retention-after-launch-approval).
+
+### If something goes wrong
+
+Point the Vercel alias back to the previous deployment. This hides practice from everyone. Leave the new tables in place, since the older app ignores them. To stop the bot itself, run `pnpm dlx supabase@2.122.1 functions delete training-bot --project-ref $ref`. Fix database problems with a new migration.
+
 ## Staging acceptance checklist
 
 - [ ] Deployment access requires permitted Vercel membership. The staging alias, Supabase project reference, and current migration history match the approval.

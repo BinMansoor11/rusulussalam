@@ -56,7 +56,7 @@ The test provisions a synthetic volunteer in local PostgreSQL, checks settings a
 - `pnpm test:training-bot` checks the question file, rules, and bot. It needs no database or key.
 - `pnpm dlx supabase@2.122.1 functions serve` runs the function locally. Start the stack without `edge-runtime` in the `--exclude` list first.
 - `pnpm test:training-browser` checks assignment, manual marking, and admin results. It needs the disposable stack, the app, the function running without a key, and at least three approved opening questions plus questions 58 and 59.
-- Deploy with Docker running and without `--use-api`, because the question files are bundled as static files. Get approval before any remote deploy.
+- Deploy with Docker running and without `--use-api`, because the question files are bundled as static files. Get approval before any remote deploy, then follow the [practice bot rollout](../docs/staging.md#practice-bot-rollout-after-approval).
 
 ## Layout and authentication browser test
 
