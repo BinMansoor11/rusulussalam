@@ -34,7 +34,7 @@ export type AssignmentData = {
 const nameOf = (account?: Account) => account?.full_name ?? account?.public_id;
 
 export function Assignments({ data, language, notice, view }: {
-  data: AssignmentData | null; language: Language; notice?: string | string[]; view: Exclude<AdminView, "reports">;
+  data: AssignmentData | null; language: Language; notice?: string | string[]; view: Exclude<AdminView, "reports" | "training">;
 }) {
   const copy = assignmentCopy[language];
   if (!data) return <Notice error>{copy.failed}</Notice>;

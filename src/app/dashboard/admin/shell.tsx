@@ -13,12 +13,12 @@ import { adminViews, type AdminView } from "./views";
 const PENDING_LIMIT = 100;
 
 const navCopy = {
-  en: { menu: "Admin sections", overview: "Overview", applications: "Applications", assignments: "Assignments", users: "Users", reports: "Reports", history: "History" },
-  ur: { menu: "منتظم کے حصے", overview: "خلاصہ", applications: "درخواستیں", assignments: "تقرریاں", users: "صارفین", reports: "رپورٹس", history: "ریکارڈ" },
+  en: { menu: "Admin sections", overview: "Overview", applications: "Applications", assignments: "Assignments", users: "Users", training: "Practice", reports: "Reports", history: "History" },
+  ur: { menu: "منتظم کے حصے", overview: "خلاصہ", applications: "درخواستیں", assignments: "تقرریاں", users: "صارفین", training: "مشق", reports: "رپورٹس", history: "ریکارڈ" },
 };
 
 const icons: Record<AdminView | "history", IconName> = {
-  overview: "check", applications: "user", assignments: "chat", users: "users", reports: "alert", history: "clock",
+  overview: "check", applications: "user", assignments: "chat", users: "users", training: "book", reports: "alert", history: "clock",
 };
 
 export async function getAdminNavData(client: UserClient) {

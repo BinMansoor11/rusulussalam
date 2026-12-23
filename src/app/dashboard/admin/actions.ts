@@ -78,3 +78,14 @@ export async function removeParticipant(form: FormData) {
   const { error } = await client.rpc("admin_remove_participant", { p_conversation_id: id, p_role: role }).retry(false);
   finishAssignment(form, Boolean(error));
 }
+
+export async function assignTraining(form: FormData) {
+  const { client } = await administrator();
+  const ids = form.getAll("volunteerId").filter(isConversationId);
+  const language = form.get("language");
+  const page = `${path}?view=training&notice=`;
+  if (!ids.length || !isLanguage(language)) redirect(`${page}training-invalid`);
+  const { data, error } = await client.rpc("admin_assign_training", { p_volunteer_ids: ids, p_language: language }).retry(false);
+  revalidatePath(path);
+  redirect(error ? `${page}training-failed` : `${page}training-saved&assigned=${data.assigned.length}&skipped=${data.skipped.length}`);
+}

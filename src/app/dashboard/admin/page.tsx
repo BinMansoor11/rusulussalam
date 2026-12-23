@@ -13,6 +13,7 @@ import { SubmitButton } from "../submit-button";
 import { reviewReport } from "./actions";
 import { Assignments } from "./assignments";
 import { adminCopy } from "./copy";
+import { TrainingAdmin } from "./training";
 import { AdminShell, getAdminNavData, viewTitle } from "./shell";
 import { isAdminView } from "./views";
 import { isReviewStatus, isTimestamp, parseReports, reviewStatuses } from "./reports";
@@ -27,7 +28,7 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/dashb
   if (profile?.role !== "admin") notFound();
   const language = await getSiteLanguage(await preferredLanguage(profile.public_id));
   const copy = adminCopy[language];
-  const { status, before, beforeId, notice, report: focused, view: requested } = await searchParams;
+  const { status, before, beforeId, notice, report: focused, view: requested, assigned, skipped } = await searchParams;
   // Report links and filters open the reports section even without ?view=.
   const view = isAdminView(requested) ? requested : status || before || focused ? "reports" : "overview";
   const filter = status === "pending" || isReviewStatus(status) ? status : undefined;
@@ -52,7 +53,9 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/dashb
     <AdminShell language={language} current={view} publicId={profile.public_id} nav={nav}>
       <PageHeading title={viewTitle(language, view)} />
       {notice === "signout-failed" && <Notice error>{copy.signOutFailed}</Notice>}
-      {view !== "reports" && <Assignments language={language} view={view} data={nav.data} notice={notice} />}
+      {view === "training" && <TrainingAdmin client={client} language={language} notice={notice}
+        assigned={Number(assigned) || 0} skipped={Number(skipped) || 0} />}
+      {view !== "reports" && view !== "training" && <Assignments language={language} view={view} data={nav.data} notice={notice} />}
 
       {view === "reports" && <section className="panel" aria-labelledby="reports-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
