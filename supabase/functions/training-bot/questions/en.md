@@ -231,7 +231,7 @@ Because nothing in this world can ever represent the majesty of God. Making stat
 
 ## 10. Can God reincarnate or incarnate in human form?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -256,7 +256,7 @@ God does not incarnate into human form because humans possess inherent weaknesse
 
 ## 11. What is Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -280,14 +280,12 @@ Islam is a religion that teaches submission, surrender, and obedience to the com
 
 ## 12. When did Islam begin?
 
-Status: draft
+Status: approved
 Use: opening
-
-<!-- REVIEW: The answer says "mid-7th century". The Prophet died in 632, so "early 7th century" would be more accurate. Please decide. -->
 
 ### Answer
 
-From an Islamic perspective, Islam is not a new religion that started in the 7th century; rather, it has been the religion of humanity from the beginning (since Prophet Adam). However, it was completed and finalized as the final divine message through Prophet Muhammad (peace be upon him) in the mid-7th century in the Arabian Peninsula.
+From an Islamic perspective, Islam is not a new religion that started in the early 7th century; rather, it has been the religion of humanity from the beginning (since Prophet Adam). However, it was completed and finalized as the final divine message through Prophet Muhammad (peace be upon him) in the mid-7th century in the Arabian Peninsula.
 
 ### Key points
 
@@ -306,7 +304,7 @@ From an Islamic perspective, Islam is not a new religion that started in the 7th
 
 ## 13. What do Muslims believe in?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -330,7 +328,7 @@ Islam teaches belief in worshipping one God without partners, named "Allah." A M
 
 ## 14. Why does Islam seem different and stricter than other religions?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -354,7 +352,7 @@ What appears to be strictness is actually discipline and protection for humanity
 
 ## 15. What are the key features of Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -379,7 +377,7 @@ Its primary features are simplicity and equality. In Islam, there are no interme
 
 ## 18. How many official holidays are there in Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -406,7 +404,7 @@ There are only two official annual celebrations in Islam:
 
 ## 19. What is the purpose of creating human beings on Earth?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -430,7 +428,7 @@ In Islam, life is neither aimless nor accidental. The ultimate purpose of human 
 
 ## 20. What is worship in Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -454,7 +452,7 @@ Worship in Islam is not confined to formal prayer. It encompasses every good wor
 
 ## 21. What do Muslims worship?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -478,7 +476,7 @@ Muslims worship Allah alone, the Lord of all creation. We do not worship idols, 
 
 ## 22. What are the Five Pillars of Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -510,7 +508,7 @@ The five essential acts of worship in Islam are:
 
 ## 23. What are the Six Articles of Faith in Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -535,7 +533,7 @@ The six core beliefs are: Belief in Allah, His Angels, His Revealed Books, His P
 
 ## 24. Why do Muslims pray?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -559,7 +557,7 @@ Praying five times a day is one of the Five Pillars of Islam. It serves as a con
 
 ## 25. Why do Muslims fast?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -584,7 +582,7 @@ Fasting during Ramadan is a pillar of Islam. It is not merely abstaining from fo
 
 ## 26. Why is the month of Ramadan special for Muslims?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -608,7 +606,7 @@ Ramadan is sacred because it is the month in which the Qur'an was first revealed
 
 ## 27. Why worship God? And if God is Merciful, why does Hell exist?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -633,7 +631,7 @@ Consider this: if someone provided you with everything (your breath, food, sight
 
 ## 28. Who was Prophet Muhammad?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -658,7 +656,7 @@ He was a noble human being chosen by God to be the final prophet and messenger t
 
 ## 29. What is the Holy Qur'an and what makes it unique?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -683,10 +681,8 @@ The Qur'an is the direct word of God revealed to Prophet Muhammad through the An
 
 ## 30. What proves that the Qur'an is truly the word of God?
 
-Status: draft
+Status: approved
 Use: opening
-
-<!-- REVIEW: This answer uses scientific facts as proof. Visitors often challenge this. Please confirm you want to keep it. -->
 
 ### Answer
 
@@ -709,7 +705,7 @@ Numerous proofs exist: its unmatched linguistic eloquence, its harmony with mode
 
 ## 31. What is the Islamic view of Jesus (Isa)?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -734,7 +730,7 @@ In Islam, Jesus (peace be upon him) is one of the greatest prophets of God. Musl
 
 ## 32. Why does Islam forbid certain things and command others?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -758,7 +754,7 @@ All prohibitions (such as alcohol and pork) aim to protect the five essential go
 
 ## 33. What is Halal food?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -782,7 +778,7 @@ Use: opening
 
 ## 34. Is non-halal food allowed in emergencies?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -806,7 +802,7 @@ Yes, in life-threatening emergencies where no halal food is available, Islam per
 
 ## 35. Do Muslims abstain from pork or dogs because they consider them ancestors?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -831,7 +827,7 @@ No, that is a complete myth. Muslims do not eat pork because God prohibited it a
 
 ## 36. Why are Muslim men circumcised?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -855,7 +851,7 @@ Circumcision follows the tradition of Prophet Abraham and emphasizes physical hy
 
 ## 37. Why is intoxicant/alcohol prohibited?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -879,7 +875,7 @@ Because alcohol impairs human intellect and self-control. Loss of control often 
 
 ## 38. Why do Muslim women wear the Hijab?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -903,10 +899,8 @@ The Hijab is a symbol of dignity, modesty, and protection. It ensures that a wom
 
 ## 39. How does Islam guarantee women's rights?
 
-Status: draft
+Status: approved
 Use: opening
-
-<!-- REVIEW: Scholars discuss whether the exact wording "Paradise lies under the feet of mothers" is authentic. Please confirm or replace the quote. -->
 
 ### Answer
 
@@ -929,7 +923,7 @@ Islam granted women comprehensive rights over 1,400 years ago, including the rig
 
 ## 40. Why are men permitted to marry up to four wives?
 
-Status: draft
+Status: approved  
 Use: opening
 
 ### Answer
@@ -953,7 +947,7 @@ Polygyny in Islam is a conditional allowance, not an obligation or indulgence. T
 
 ## 41. Why can't a woman marry more than one husband?
 
-Status: draft
+Status: approved  
 Use: opening
 
 ### Answer
@@ -977,10 +971,8 @@ This rule preserves lineage and family structure. Polyandry would cause confusio
 
 ## 42. Is interfaith marriage permitted in Islam?
 
-Status: draft
+Status: approved
 Use: opening
-
-<!-- REVIEW: The answer does not clearly say what is allowed. The follow-up answers below state the common ruling. Please check them carefully. -->
 
 ### Answer
 
@@ -1003,7 +995,7 @@ Marriage in Islam is a spiritual partnership based on shared core beliefs. To en
 
 ## 43. Is there spiritual reward in animal slaughter during Eid?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1027,7 +1019,7 @@ The reward is not in the act of slaughter itself, but in the charity and sharing
 
 ## 44. Why does Islam permit meat consumption?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1051,10 +1043,8 @@ God created certain livestock animals for human benefit, including nutrition. Bi
 
 ## 45. Does Islam advocate terrorism or violence?
 
-Status: draft
+Status: approved
 Use: opening
-
-<!-- REVIEW: The PDF had a typing mistake in the quote ("slain work humanity"). It is corrected here to "slain mankind". Please check the translation. -->
 
 ### Answer
 
@@ -1077,7 +1067,7 @@ No, the root word "Islam" means peace. The Qur'an states: "Whoever kills a soul 
 
 ## 46. Do Muslims practice sorcery or magic?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1101,7 +1091,7 @@ No, practicing magic or consulting fortune tellers is strictly forbidden and con
 
 ## 47. Why do Muslims bury their dead?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1125,7 +1115,7 @@ Burial honors the dignity of the human body created by God. As humans were creat
 
 ## 48. Why do some Muslims act righteous while others make mistakes?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1149,7 +1139,7 @@ This reflects individual human choices and levels of faith. Islam is perfect, bu
 
 ## 49. Why does God test people with suffering and hardship?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1173,7 +1163,7 @@ Hardships are tests of patience, faith, and resilience. Just as challenges help 
 
 ## 50. What happens after death?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1198,7 +1188,7 @@ After death, the soul enters the intermediate realm (Barzakh) awaiting Resurrect
 
 ## 51. Does Islam believe in reincarnation?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1222,7 +1212,7 @@ No, Islam rejects reincarnation. Each person lives one earthly life. Death marks
 
 ## 52. Does Islam recognize the unseen world, Jinn, and spirits?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1247,7 +1237,7 @@ Islam acknowledges the unseen realm, including the Jinn--creatures created from 
 
 ## 53. Can human spirits return to haunt the living?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1271,7 +1261,7 @@ No, deceased souls cannot return to the physical world. Apparitions or hauntings
 
 ## 54. Why do some prayers seem answered when people pray to idols or spirits?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1295,7 +1285,7 @@ Occasional occurrences are tests of faith to see whether one remains steadfast i
 
 ## 55. What about good people who do not believe in God?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1319,7 +1309,7 @@ Good deeds toward humanity are valuable, but acknowledging and thanking our Crea
 
 ## 56. What are the personal benefits of accepting Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1343,7 +1333,7 @@ Embracing Islam brings profound inner peace, clarity of purpose, forgiveness of 
 
 ## 57. What does a person lose by turning away from Islam?
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1367,7 +1357,7 @@ The greatest loss is missing the spiritual connection with the Creator and the e
 
 ## 58. How does someone become a Muslim?
 
-Status: draft
+Status: approved
 Use: ending
 
 ### Answer
@@ -1391,7 +1381,7 @@ Becoming a Muslim is simple and direct. It requires reciting the declaration of 
 
 ## 59. What should a new Muslim do first?
 
-Status: draft
+Status: approved
 Use: ending
 
 ### Answer
@@ -1417,7 +1407,7 @@ Use: ending
 
 ## 60. What should a new Muslim avoid?
 
-Status: draft
+Status: approved
 Use: ending
 
 ### Answer
