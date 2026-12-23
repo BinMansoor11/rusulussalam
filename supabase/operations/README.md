@@ -29,7 +29,7 @@ For the automated browser flow, run `pnpm test:admin-browser` after starting the
 
 ## Daily retention after launch approval
 
-The existing cleanup function ends waiting requests older than 60 minutes. It retains ended messages and metadata for 14 and 30 days, flagged messages and metadata for 90 and 180 days, and reports and application cleanup logs for 365 days. The daily job may close stale waiting records later than 60 minutes. Queue eligibility is already enforced in the RPC once the 60 minutes elapse.
+The existing cleanup function ends waiting requests older than 60 minutes. It retains ended messages and metadata for 14 and 30 days, flagged messages and metadata for 90 and 180 days, practice chats for 90 days, and reports and application cleanup logs for 365 days. The daily job may close stale waiting records later than 60 minutes. Queue eligibility is already enforced in the RPC once the 60 minutes elapse.
 
 - **Development:** Run `pnpm test:supabase` on an empty disposable stack. It uses aged fixtures and the service-role RPC to validate deletions. To inspect results manually, call `select public.purge_expired_data();` as the migration owner against fixtures and query `public.cleanup_logs` from the same trusted connection.
 - **Production setup after approval:** Enable [Supabase Cron](https://supabase.com/docs/guides/cron/install) and verify the job’s execution role and scheduler timezone. Use an operator-managed SQL job with permission to execute `public.purge_expired_data()`, such as the migration owner. The existing API grant is limited to `service_role`. Keep that credential in trusted server-side infrastructure. The SQL job requires no API key.

@@ -307,6 +307,26 @@ test("Human Connection against a fresh disposable Supabase stack", { timeout: 18
     assert.deepEqual([finished.answers, finished.self_marked], [2, 1]);
     assert.deepEqual(success(await assignTraining(both), "new practice"),
       { assigned: [firstVolunteer.id], skipped: [secondVolunteer.id] });
+
+    const again = (user, language = "ur") => call("start_my_training", user, { p_language: language });
+    const finish = () => postgres(config, `update public.training_sessions set status='completed', result='needs_time',
+      topics='{1,2,3}', started_at=now(), completed_at=now() where volunteer_id='${firstVolunteer.id}' and status<>'completed'`);
+    denied(await again(visitor), "visitor starts practice");
+    denied(await again(admin), "admin starts practice");
+    await rejected(again(firstVolunteer, "ar"), "Unsupported language");
+    const openId = success(await again(firstVolunteer), "unfinished practice is reopened");
+    assert.equal(postgres(config, `select self_started from public.training_sessions where id='${uuid(openId)}'`), "f");
+    for (let count = 0; count < 2; count++) {
+      finish();
+      const started = await Promise.all([again(firstVolunteer), again(firstVolunteer)]);
+      assert.equal(success(started[0], "practise again"), success(started[1], "parallel practise again"));
+    }
+    finish();
+    await rejected(again(firstVolunteer), "Practice limit reached");
+    postgres(config, `update public.training_sessions set created_at=now()-interval '25 hours' where volunteer_id='${firstVolunteer.id}'`);
+    success(await again(firstVolunteer), "limit resets after 24 hours");
+    postgres(config, `delete from public.training_sessions where volunteer_id='${secondVolunteer.id}'`);
+    await rejected(again(secondVolunteer), "Finish an assigned practice first");
   });
 
   const assign = (conversationId, applicant, actor = admin) => call("admin_assign_conversation", actor, {
@@ -473,7 +493,15 @@ test("Human Connection against a fresh disposable Supabase stack", { timeout: 18
     assert.equal((await purge()).purged_conversations, 1);
     assert.equal(postgres(config, "select count(*) from public.reports where conversation_id is null"), "2");
     postgres(config, "update public.reports set created_at=now()-interval '366 days'; update public.cleanup_logs set executed_at=now()-interval '366 days'");
+    // One finished 91 days ago, the open one is recent, and the others finished today.
+    const kept = Number(postgres(config, "select count(*) from public.training_sessions")) - 1;
+    postgres(config, `update public.training_sessions set completed_at=now()-interval '91 days'
+      where id=(select id from public.training_sessions where status='completed' and exists
+        (select from public.training_messages m where m.session_id=training_sessions.id) limit 1)`);
     const final = await purge();
+    assert.equal(final.purged_training, 1);
+    assert.equal(postgres(config, "select count(*) from public.training_sessions"), String(kept));
+    assert.equal(postgres(config, "select count(*) from public.training_messages"), "0");
     assert.equal(final.purged_reports, 2);
     assert.equal(final.purged_logs, 3);
   });
