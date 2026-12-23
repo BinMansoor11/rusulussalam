@@ -237,6 +237,78 @@ test("Human Connection against a fresh disposable Supabase stack", { timeout: 18
     }
   });
 
+  await step("practice chats: bulk assignment, privacy, and marks only from the bot", async () => {
+    const service = (name, data) => request(config, `/rest/v1/rpc/${name}`, { service: true, data });
+    const rejected = async (promise, message) => assert.equal((await promise).body?.message, message);
+    const assignTraining = (ids, actor = admin, language = "en") =>
+      call("admin_assign_training", actor, { p_volunteer_ids: ids, p_language: language });
+    const both = [firstVolunteer.id, secondVolunteer.id].sort();
+
+    denied(await assignTraining(both, firstVolunteer), "volunteer assigns practice");
+    denied(await call("admin_training_dashboard", firstVolunteer), "volunteer practice dashboard");
+    denied(await call("get_my_training", visitor), "visitor practice list");
+    await rejected(assignTraining(both, admin, "ar"), "Unsupported language");
+    await rejected(assignTraining([]), "Choose 1 to 500 volunteers");
+    assert.deepEqual(success(await assignTraining([...both, firstVolunteer.id, visitor.id]), "bulk assignment"),
+      { assigned: both, skipped: [visitor.id] });
+    const races = await Promise.all([assignTraining(both), assignTraining(both)]);
+    for (const race of races) assert.deepEqual(success(race, "repeated assignment"), { assigned: [], skipped: both });
+
+    const [training] = success(await call("get_my_training", firstVolunteer), "own practice");
+    assert.equal(training.status, "assigned");
+    const mine = { p_session_id: uuid(training.id), p_volunteer_id: firstVolunteer.id };
+    const view = user => call("get_training_session", user, { p_session_id: training.id });
+    assert.equal(success(await view(secondVolunteer), "another volunteer's practice"), null);
+    denied(await view(visitor), "visitor practice access");
+    const start = { ...mine, p_topics: [1, 2, 3], p_message: "Is there a God?" };
+    const mark = { ...mine, p_mark: "good", p_marked_by: "ai", p_score: 2, p_reply: "Next?", p_question_id: 1, p_follow_up: 1 };
+    for (const [name, args] of [
+      ["training_state", mine], ["training_start", start], ["training_save_answer", { ...mine, p_content: "x" }],
+      ["training_allow_self_mark", { ...mine, p_answer_id: 1 }], ["training_save_mark", { ...mark, p_answer_id: 1 }],
+    ]) {
+      denied(await call(name, firstVolunteer, args), `volunteer calls ${name}`);
+      denied(await call(name, admin, args), `admin calls ${name}`);
+    }
+    denied(await request(config, "/rest/v1/training_messages?select=id", { token: firstVolunteer.token }), "direct practice access");
+
+    await rejected(service("training_save_answer", { ...mine, p_content: "Early" }), "Training is not active");
+    await rejected(service("training_start", { ...start, p_volunteer_id: secondVolunteer.id }), "Training unavailable");
+    success(await service("training_start", start), "start");
+    await rejected(service("training_start", start), "Training is not assigned");
+
+    const answers = await Promise.all([1, 2].map(n => service("training_save_answer", { ...mine, p_content: `Answer ${n}` })));
+    assert.equal(answers.filter(answer => answer.ok).length, 1, "Only one unmarked answer at a time");
+    const answer = answers.find(item => item.ok).body;
+    assert.equal((await service("training_save_mark", { ...mark, p_answer_id: answer, p_marked_by: "volunteer" })).body?.code,
+      "23514", "Self-marking needs an AI failure first");
+    await rejected(service("training_save_mark", { ...mark, p_answer_id: answer, p_result: "shahadah" }), "Send the next question or a result");
+    const marks = await Promise.all([1, 2].map(() => service("training_save_mark", { ...mark, p_answer_id: answer })));
+    assert.equal(marks.filter(item => item.ok).length, 1, "An answer is marked once");
+    const hidden = success(await view(firstVolunteer), "active practice");
+    assert.equal(hidden.score, null);
+    assert.deepEqual(hidden.messages.map(message => message.sender), ["bot", "volunteer", "bot"]);
+    assert.ok(hidden.messages.every(message => message.mark === null), "Marks are hidden until the end");
+    const seen = success(await view(admin), "admin view");
+    assert.equal(seen.score, 2);
+    assert.equal(seen.messages[1].mark, "good");
+
+    const last = success(await service("training_save_answer", { ...mine, p_content: "Second answer" }), "second answer");
+    success(await service("training_allow_self_mark", { ...mine, p_answer_id: last }), "AI failure");
+    assert.equal(success(await view(firstVolunteer), "manual mode").messages.at(-1).needs_self_mark, true);
+    success(await service("training_save_mark", { ...mine, p_answer_id: last, p_mark: "partly", p_marked_by: "volunteer",
+      p_score: 3, p_reply: "I need time to think.", p_result: "needs_time" }), "final mark");
+    const done = success(await view(firstVolunteer), "finished practice");
+    assert.deepEqual([done.status, done.result, done.score, done.messages[3].marked_by], ["completed", "needs_time", 3, "volunteer"]);
+    await rejected(service("training_save_answer", { ...mine, p_content: "Late" }), "Training is not active");
+
+    const dashboard = success(await call("admin_training_dashboard", admin), "practice dashboard");
+    assert.equal(dashboard.volunteers.length, 2);
+    const finished = dashboard.sessions.find(session => session.id === training.id);
+    assert.deepEqual([finished.answers, finished.self_marked], [2, 1]);
+    assert.deepEqual(success(await assignTraining(both), "new practice"),
+      { assigned: [firstVolunteer.id], skipped: [secondVolunteer.id] });
+  });
+
   const assign = (conversationId, applicant, actor = admin) => call("admin_assign_conversation", actor, {
     p_conversation_id: conversationId, p_volunteer_id: applicant.id,
   });
