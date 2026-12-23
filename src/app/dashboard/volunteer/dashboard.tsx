@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/auth/actions";
 import { getMyConversations, type Language, type UserClient } from "@/lib/conversations";
+import { getMyTraining, MAX_TRAINING_SCORE } from "@/lib/training";
 import { parseVolunteerSettings } from "@/lib/volunteer";
 import { Avatar, EmptyState, Notice, PageHeading, Stat, StatusPill } from "@/app/ui/primitives";
 import { conversationCopy, languageNames } from "../conversations/copy";
@@ -8,6 +9,7 @@ import { DashboardMessageRefresh } from "../conversations/dashboard-message-refr
 import { getUnreadCounts, unreadLabel } from "../conversations/unread";
 import { StatusRefresh } from "../conversations/status-refresh";
 import { SubmitButton } from "../submit-button";
+import { trainingCopy } from "../training/copy";
 import { saveVolunteerSettings, setVolunteerLanguage } from "./actions";
 import { volunteerCopy } from "./copy";
 
@@ -20,11 +22,13 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
   notice?: string | string[];
 }) {
   const copy = volunteerCopy[language];
+  const practice = trainingCopy[language];
   const capacityLabel = language === "ur" ? "فعال گفتگوؤں کی حد" : "Conversation capacity";
-  const [settingsResult, conversations, unread] = await Promise.all([
+  const [settingsResult, conversations, unread, training] = await Promise.all([
     client.rpc("get_my_volunteer_settings"),
     getMyConversations(client),
     getUnreadCounts(client),
+    getMyTraining(client),
   ]);
   const settings = settingsResult.error ? null : parseVolunteerSettings(settingsResult.data);
   const active = conversations?.filter(chat => chat.status === "active" && chat.volunteerPublicId === publicId);
@@ -77,6 +81,26 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
             )}
         </section>
         <div className="space-y-4">
+        <section className="panel">
+          <h2 className="display-heading text-lg text-foreground">{practice.section}</h2>
+          {!training ? <Notice className="mt-3" error>{practice.loadFailed}</Notice> :
+            training.length === 0 ? <p className="mt-2 text-sm text-muted">{practice.none}</p> : (
+              <ul className="inset-list mt-2">
+                {training.slice(0, 5).map(session => (
+                  <li key={session.id} className="space-y-2 py-3 text-sm">
+                    <p className="flex flex-wrap items-center gap-2">
+                      <StatusPill tone={session.status === "completed" ? undefined : "attention"}>{practice.status[session.status]}</StatusPill>
+                      {session.score !== null && <span>{practice.score}: <bdi>{session.score} / {MAX_TRAINING_SCORE}</bdi></span>}
+                    </p>
+                    {session.result && <p className="text-muted">{practice.results[session.result]}</p>}
+                    <Link href={`/dashboard/training/${session.id}`} className={session.status === "completed" ? "button-secondary" : "button"}>
+                      {session.status === "assigned" ? practice.start : session.status === "active" ? practice.continue : practice.open}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </section>
         <section className="panel">
           <h2 className="display-heading text-lg text-foreground">{copy.settings}</h2>
           {!settings ? <Notice className="mt-3" error>{copy.settingsFailed}</Notice> : (
