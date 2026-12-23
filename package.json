@@ -10,6 +10,7 @@
     "check:staging-env": "node scripts/check-deployment.mjs staging",
     "audit:browser-env": "node scripts/check-deployment.mjs browser",
     "test:supabase": "node --test supabase/tests/integration.test.mjs",
+    "test:training-bot": "node --experimental-strip-types --test supabase/functions/training-bot/rules.test.ts",
     "test:volunteer-browser": "node --test supabase/tests/volunteer-browser.test.mjs",
     "test:admin-browser": "node --test supabase/tests/admin-browser.test.mjs",
     "test:assignment-browser": "node --test supabase/tests/assignment-browser.test.mjs",
