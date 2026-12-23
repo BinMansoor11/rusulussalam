@@ -10,7 +10,7 @@ How to review:
 
 ## 1. کیا اس دنیا کا کوئی خدا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -34,7 +34,7 @@ Use: opening
 
 ## 2. اگر خدا واقعی موجود ہے تو ہم اسے دیکھ کیوں نہیں سکتے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -58,7 +58,7 @@ Use: opening
 
 ## 3. اگر خدا واقعی موجود ہے تو اس دنیا میں کتنے خدا ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -82,7 +82,7 @@ Use: opening
 
 ## 4. جب تمام مذاہب خود کو سچا کہتے ہیں تو سچا خدا کون سا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -106,7 +106,7 @@ Use: opening
 
 ## 5. اور کون سی دلیل ثابت کرتی ہے کہ اللہ ہی سچا خدا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -130,7 +130,7 @@ Use: opening
 
 ## 6. اللہ رب العالمین کون ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -154,7 +154,7 @@ Use: opening
 
 ## 7. اسلام میں خدا کی صفات کیا ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -179,7 +179,7 @@ Use: opening
 
 ## 8. خدا کہاں ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -203,7 +203,7 @@ Use: opening
 
 ## 9. عبادت کے لیے خدا کے بت یا مجسمے کیوں نہیں ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -227,7 +227,7 @@ Use: opening
 
 ## 10. کیا خدا انسانی شکل میں آ سکتا ہے یا دوبارہ جنم لے سکتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -252,7 +252,7 @@ Use: opening
 
 ## 11. اسلام کیا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -276,7 +276,7 @@ Use: opening
 
 ## 12. اسلام کب شروع ہوا؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -300,7 +300,7 @@ Use: opening
 
 ## 13. مسلمان کس چیز پر ایمان رکھتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -324,7 +324,7 @@ Use: opening
 
 ## 14. اسلام دوسرے مذاہب سے مختلف اور زیادہ سخت کیوں لگتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -348,7 +348,7 @@ Use: opening
 
 ## 15. اسلام کی نمایاں خصوصیات کیا ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -373,12 +373,13 @@ Use: opening
 
 ## 18. اسلام میں کتنے باقاعدہ تہوار ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
 
 اسلام میں سال میں صرف دو باقاعدہ تہوار ہیں:
+
 1. عید الفطر: خوشی کا تہوار جو رمضان کے مقدس مہینے کے روزے مکمل ہونے پر منایا جاتا ہے۔
 2. عید الاضحیٰ: قربانی کا تہوار جو اللہ کے لیے حضرت ابراہیم علیہ السلام کی قربانی کے جذبے کی یاد دلاتا ہے۔ انہی دنوں میں دنیا بھر سے مسلمان مکہ میں حج کے لیے جمع ہوتے ہیں۔
 
@@ -399,7 +400,7 @@ Use: opening
 
 ## 19. زمین پر انسان کو پیدا کرنے کا مقصد کیا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -423,7 +424,7 @@ Use: opening
 
 ## 20. اسلام میں عبادت کیا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -447,7 +448,7 @@ Use: opening
 
 ## 21. مسلمان کس کی عبادت کرتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -471,12 +472,13 @@ Use: opening
 
 ## 22. اسلام کے پانچ ارکان کیا ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
 
 اسلام میں عبادت کے پانچ بنیادی کام یہ ہیں:
+
 1. شہادت: گواہی دینا کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اس کے رسول ہیں۔
 2. نماز: روزانہ پانچ نمازیں ادا کرنا۔
 3. زکوٰۃ: ضرورت مندوں کو فرض صدقہ دینا۔
@@ -502,7 +504,7 @@ Use: opening
 
 ## 23. اسلام میں ایمان کے چھ ارکان کیا ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -527,7 +529,7 @@ Use: opening
 
 ## 24. مسلمان نماز کیوں پڑھتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -551,7 +553,7 @@ Use: opening
 
 ## 25. مسلمان روزہ کیوں رکھتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -576,7 +578,7 @@ Use: opening
 
 ## 26. رمضان کا مہینہ مسلمانوں کے لیے خاص کیوں ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -600,7 +602,7 @@ Use: opening
 
 ## 27. خدا کی عبادت کیوں کریں؟ اور اگر خدا رحم کرنے والا ہے تو جہنم کیوں ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -625,7 +627,7 @@ Use: opening
 
 ## 28. حضرت محمد کون تھے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -650,7 +652,7 @@ Use: opening
 
 ## 29. قرآن مجید کیا ہے اور اس کی کیا خصوصیت ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -675,7 +677,7 @@ Use: opening
 
 ## 30. کیا ثبوت ہے کہ قرآن واقعی اللہ کا کلام ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -699,7 +701,7 @@ Use: opening
 
 ## 31. حضرت عیسیٰ کے بارے میں اسلام کا کیا نظریہ ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -724,7 +726,7 @@ Use: opening
 
 ## 32. اسلام کچھ چیزوں سے منع کیوں کرتا ہے اور کچھ کا حکم کیوں دیتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -748,7 +750,7 @@ Use: opening
 
 ## 33. حلال کھانا کیا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -772,7 +774,7 @@ Use: opening
 
 ## 34. کیا مجبوری میں غیر حلال کھانا جائز ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -796,7 +798,7 @@ Use: opening
 
 ## 35. کیا مسلمان سور یا کتے کا گوشت اس لیے نہیں کھاتے کہ وہ انہیں اپنے آباؤ اجداد سمجھتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -821,7 +823,7 @@ Use: opening
 
 ## 36. مسلمان مردوں کا ختنہ کیوں کیا جاتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -845,7 +847,7 @@ Use: opening
 
 ## 37. شراب اور نشہ کیوں حرام ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -869,7 +871,7 @@ Use: opening
 
 ## 38. مسلمان عورتیں حجاب کیوں پہنتی ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -893,7 +895,7 @@ Use: opening
 
 ## 39. اسلام عورتوں کے حقوق کی ضمانت کیسے دیتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -917,7 +919,7 @@ Use: opening
 
 ## 40. مردوں کو چار تک شادیوں کی اجازت کیوں ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -941,7 +943,7 @@ Use: opening
 
 ## 41. عورت ایک سے زیادہ شوہر کیوں نہیں رکھ سکتی؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -965,7 +967,7 @@ Use: opening
 
 ## 42. کیا اسلام میں دوسرے مذہب والے سے شادی جائز ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -989,7 +991,7 @@ Use: opening
 
 ## 43. کیا عید پر جانور ذبح کرنے میں ثواب ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1013,7 +1015,7 @@ Use: opening
 
 ## 44. اسلام گوشت کھانے کی اجازت کیوں دیتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1037,7 +1039,7 @@ Use: opening
 
 ## 45. کیا اسلام دہشت گردی یا تشدد کی حمایت کرتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1061,7 +1063,7 @@ Use: opening
 
 ## 46. کیا مسلمان جادو ٹونا کرتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1085,7 +1087,7 @@ Use: opening
 
 ## 47. مسلمان اپنے مُردوں کو دفن کیوں کرتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1109,7 +1111,7 @@ Use: opening
 
 ## 48. کچھ مسلمان نیک کام کرتے ہیں اور کچھ غلطیاں کیوں کرتے ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1133,7 +1135,7 @@ Use: opening
 
 ## 49. خدا لوگوں کو تکلیف اور مشکلات سے کیوں آزماتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1157,7 +1159,7 @@ Use: opening
 
 ## 50. موت کے بعد کیا ہوتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1182,7 +1184,7 @@ Use: opening
 
 ## 51. کیا اسلام دوسرے جنم کو مانتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1206,7 +1208,7 @@ Use: opening
 
 ## 52. کیا اسلام غیب کی دنیا، جنات اور روحوں کو مانتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1231,7 +1233,7 @@ Use: opening
 
 ## 53. کیا انسانوں کی روحیں زندہ لوگوں کو ڈرانے کے لیے واپس آ سکتی ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1255,7 +1257,7 @@ Use: opening
 
 ## 54. جب لوگ بتوں یا روحوں سے دعا کرتے ہیں تو کچھ دعائیں قبول ہوتی کیوں لگتی ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1279,7 +1281,7 @@ Use: opening
 
 ## 55. ان اچھے لوگوں کا کیا ہوگا جو خدا پر ایمان نہیں رکھتے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1303,7 +1305,7 @@ Use: opening
 
 ## 56. اسلام قبول کرنے کے ذاتی فائدے کیا ہیں؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1327,7 +1329,7 @@ Use: opening
 
 ## 57. اسلام سے منہ موڑنے والا کیا کھوتا ہے؟
 
-Status: draft
+Status: approved
 Use: opening
 
 ### Answer
@@ -1351,7 +1353,7 @@ Use: opening
 
 ## 58. کوئی شخص مسلمان کیسے بنتا ہے؟
 
-Status: draft
+Status: approved
 Use: ending
 
 ### Answer
@@ -1375,7 +1377,7 @@ Use: ending
 
 ## 59. نئے مسلمان کو سب سے پہلے کیا کرنا چاہیے؟
 
-Status: draft
+Status: approved
 Use: ending
 
 ### Answer
@@ -1401,7 +1403,7 @@ Use: ending
 
 ## 60. نئے مسلمان کو کن چیزوں سے بچنا چاہیے؟
 
-Status: draft
+Status: approved
 Use: ending
 
 ### Answer
