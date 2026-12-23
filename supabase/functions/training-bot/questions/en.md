@@ -285,7 +285,7 @@ Use: opening
 
 ### Answer
 
-From an Islamic perspective, Islam is not a new religion that started in the early 7th century; rather, it has been the religion of humanity from the beginning (since Prophet Adam). However, it was completed and finalized as the final divine message through Prophet Muhammad (peace be upon him) in the mid-7th century in the Arabian Peninsula.
+From an Islamic perspective, Islam is not a new religion that started in the 7th century; rather, it has been the religion of humanity from the beginning (since Prophet Adam). However, it was completed and finalized as the final divine message through Prophet Muhammad (peace be upon him) in the early 7th century in the Arabian Peninsula.
 
 ### Key points
 
@@ -724,7 +724,7 @@ In Islam, Jesus (peace be upon him) is one of the greatest prophets of God. Musl
 1. If he had no father, doesn't that make him God's son?
    - Good answer: No. God created Adam without a father or a mother. A miraculous birth shows God's power.
 2. Do Muslims believe Jesus died on the cross?
-   - Good answer: No. The Qur'an (4:157) says he was not killed or crucified, and that God raised him up.
+   - Good answer: No. The Qur'an (4:157-158) says he was not killed or crucified, and that God raised him up.
 3. If I become Muslim, do I have to stop loving Jesus?
    - Good answer: No. Muslims must believe in Jesus and love and honour him as a prophet.
 
