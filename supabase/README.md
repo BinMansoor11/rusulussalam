@@ -49,6 +49,15 @@ With the local Next.js app and disposable Supabase stack running, use the same `
 
 The test provisions a synthetic volunteer in local PostgreSQL, checks settings and queue privacy, claims the request through the app, simulates the visitor’s offline-to-online recovery, and checks volunteer ending and Urdu RTL. It removes its own synthetic accounts and conversation when finished.
 
+## Practice bot
+
+`supabase/functions/training-bot` runs the volunteer practice chats. Its questions are in `questions/en.md`, and only approved entries are used. Put `GEMINI_API_KEY` in `supabase/functions/.env`, which Git ignores. Without a key, every answer uses manual marking.
+
+- `pnpm test:training-bot` checks the question file, rules, and bot. It needs no database or key.
+- `pnpm dlx supabase@2.122.1 functions serve` runs the function locally. Start the stack without `edge-runtime` in the `--exclude` list first.
+- `pnpm test:training-browser` checks assignment, manual marking, and admin results. It needs the disposable stack, the app, the function running without a key, and at least three approved opening questions plus questions 58 and 59.
+- Deploy with Docker running and without `--use-api`, because the question files are bundled as static files. Get approval before any remote deploy.
+
 ## Layout and authentication browser test
 
 With the same local setup, run `pnpm test:layout-browser` to check the landing page, registration, login, visitor dashboard, and confirmation error screen. It also checks keyboard skip navigation, the light palette under a dark system preference, Urdu RTL, and horizontal overflow from 320px to 1440px. Set `HC_UI_SCREENSHOTS=1` when running the browser suites to save local screenshots under `node_modules/.cache/hc-phase7-screenshots`.
