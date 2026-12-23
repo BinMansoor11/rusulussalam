@@ -17,6 +17,13 @@ test("the English question file is complete", () => {
   assert.deepEqual(parseQuestions(markdown.replace(/\r?\n/g, "\r\n")), questions, "Windows line endings");
 });
 
+test("the Urdu file has the same questions as the English file", () => {
+  const urdu = parseQuestions(readFileSync(new URL("./questions/ur.md", import.meta.url), "utf8"));
+  const shape = (list: typeof questions) => list.map(({ id, use, keyPoints }) => ({ id, use, keyPoints: keyPoints.length }));
+  assert.deepEqual(shape(urdu), shape(questions));
+  assert.ok(urdu.every(question => /[\u0600-\u06ff]/.test(question.title + question.answer)));
+});
+
 test("a broken question names its number", () => {
   assert.throws(() => parseQuestions(markdown.replace(/^Status: \w+/m, "Status: aproved")), /Question 1: check "Status"/);
   assert.throws(() => parseQuestions(markdown.replace("   - Good answer:", "   - Answer:")), /Question 1: check "Follow-ups"/);
