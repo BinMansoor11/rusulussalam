@@ -8,6 +8,7 @@ import { conversationLanguages, type ConversationLanguage } from "@/lib/conversa
 import { isConversationId } from "@/lib/conversations";
 import { createClient } from "@/lib/supabase/server";
 import { assignmentCopy } from "../copy";
+import { AdminShell, getAdminNavData } from "../shell";
 import type { ReportStatus } from "../reports";
 
 export const metadata: Metadata = { title: "Conversation history" };
@@ -36,7 +37,7 @@ type History = {
 
 const historyCopy = {
   en: {
-    back: "Back to admin dashboard", failed: "Could not load conversation history. Refresh the page to try again.",
+    failed: "Could not load conversation history. Refresh the page to try again.",
     transcript: "Transcript", unavailable: "This conversation is unavailable.", expired: "The transcript has expired.",
     noMessages: "No messages were sent.", past: "Past conversations", empty: "No past conversations on this page.",
     unassigned: "Unassigned", assigned: "Assigned", flagged: "Flagged", ended: "Ended", report: "Report",
@@ -45,7 +46,7 @@ const historyCopy = {
     reportStatuses: { pending: "Pending", reviewed: "Reviewed", dismissed: "Dismissed", escalated: "Escalated" },
   },
   ur: {
-    back: "منتظم کے ڈیش بورڈ پر واپس جائیں", failed: "گفتگو کا ریکارڈ نہیں کھل سکا۔ صفحہ تازہ کر کے دوبارہ کوشش کریں۔",
+    failed: "گفتگو کا ریکارڈ نہیں کھل سکا۔ صفحہ تازہ کر کے دوبارہ کوشش کریں۔",
     transcript: "گفتگو کے پیغامات", unavailable: "یہ گفتگو دستیاب نہیں ہے۔", expired: "پیغامات محفوظ رکھنے کی مدت ختم ہو چکی ہے۔",
     noMessages: "کوئی پیغام نہیں بھیجا گیا۔", past: "گزشتہ گفتگو", empty: "اس صفحے پر کوئی گزشتہ گفتگو نہیں ہے۔",
     unassigned: "داعی مقرر نہیں ہوا", assigned: "مقرر ہوا", flagged: "نشان زد", ended: "ختم ہوئی", report: "رپورٹ",
@@ -71,11 +72,11 @@ export default async function ConversationHistory({ searchParams }: PageProps<"/
   const { data, error } = await client.rpc("admin_conversation_history", { p_offset: start, p_conversation_id: selected });
   const history: History | null = error ? null : data;
 
-  return <main className="workspace">
-    <PageHeading title={assignmentCopy[language].history} actions={<Link href="/dashboard/admin" className="button-secondary">{copy.back}</Link>} />
+  return <AdminShell language={language} current="history" publicId={profile.public_id} nav={await getAdminNavData(client)}>
+    <PageHeading title={assignmentCopy[language].history} />
     {!history ? <Notice error>{copy.failed}</Notice> : <>
       {selected && <section className="panel" id="transcript">
-        <h2 className="display-heading text-2xl text-brand">{copy.transcript}</h2>
+        <h2 className="display-heading text-lg text-foreground">{copy.transcript}</h2>
         {!history.transcript ? <EmptyState>{copy.unavailable}</EmptyState> :
           history.transcript.expired ? <EmptyState>{copy.expired}</EmptyState> :
           history.transcript.messages.length === 0 ? <EmptyState>{copy.noMessages}</EmptyState> :
@@ -87,7 +88,7 @@ export default async function ConversationHistory({ searchParams }: PageProps<"/
           </ol>}
       </section>}
       <section className="panel">
-        <h2 className="display-heading text-2xl text-brand">{copy.past}</h2>
+        <h2 className="display-heading text-lg text-foreground">{copy.past}</h2>
         {history.conversations.length === 0 ? <EmptyState>{copy.empty}</EmptyState> :
           <ul className="inset-list mt-4">
             {history.conversations.slice(0, pageSize).map(chat => <li key={chat.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
@@ -108,5 +109,5 @@ export default async function ConversationHistory({ searchParams }: PageProps<"/
         </nav>}
       </section>
     </>}
-  </main>;
+  </AdminShell>;
 }

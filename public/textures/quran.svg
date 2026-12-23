@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+<filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0"/></filter>
+<rect width="240" height="240" fill="#0f4d38"/><rect width="240" height="240" filter="url(#n)"/>
+<g fill="none" stroke="#d9c27a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".5">
+<defs><g id="i"><path d="M-30-38H30V24H-30Z"/><path d="M-23-31H23V17H-23Z"/><path d="M0-21 5-12 14-7 5-2 0 7-5-2-14-7-5-12Z"/><path d="M-30 24q0 8 8 8H30v-8M-26 32 18 56M26 32-18 56"/></g></defs>
+<use href="#i" x="120" y="120"/><use href="#i" x="0" y="0"/><use href="#i" x="240" y="0"/><use href="#i" x="0" y="240"/><use href="#i" x="240" y="240"/>
+<g opacity=".6"><path transform="translate(120 0)" d="M-9-9H9V9H-9ZM0-13 13 0 0 13-13 0Z"/><path transform="translate(120 240)" d="M-9-9H9V9H-9ZM0-13 13 0 0 13-13 0Z"/><path transform="translate(0 120)" d="M-9-9H9V9H-9ZM0-13 13 0 0 13-13 0Z"/><path transform="translate(240 120)" d="M-9-9H9V9H-9ZM0-13 13 0 0 13-13 0Z"/></g>
+</g></svg>

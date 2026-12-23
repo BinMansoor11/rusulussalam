@@ -10,10 +10,10 @@ export function AuthScreen({ mode, language, confirmationFailed }: {
   const copy = authCopy[language];
   const login = mode === "login";
   return (
-    <main className="site-shell py-7 sm:py-12">
-      <div className="mx-auto grid max-w-[62rem] overflow-hidden rounded-shell border border-line bg-surface md:grid-cols-[1.15fr_1fr]">
-        <section className="min-w-0 p-5 sm:p-9 lg:p-11">
-          <h1 className="display-heading text-3xl text-brand sm:text-5xl">{copy[mode]}</h1>
+    <main className="site-shell py-4 sm:py-6">
+      <div className="mx-auto grid max-w-[56rem] overflow-hidden rounded-shell border border-line bg-surface shadow-sm md:grid-cols-[1.15fr_1fr]">
+        <section className="min-w-0 p-5 sm:p-6">
+          <h1 className="display-heading text-2xl text-foreground sm:text-3xl">{copy[mode]}</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">{login ? copy.loginIntro : copy.signupIntro}</p>
           {confirmationFailed && <Notice className="mt-4" error>{copy.failed}</Notice>}
           <AuthForm mode={mode} language={language} />
@@ -25,8 +25,8 @@ export function AuthScreen({ mode, language, confirmationFailed }: {
         <aside className="auth-illustration">
           <GeometricPattern />
           <div>
-            <h2 className="display-heading text-2xl sm:text-3xl">{copy.aside}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#e5eee3]">{copy.asideText}</p>
+            <h2 className="display-heading text-lg sm:text-2xl">{copy.aside}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/85">{copy.asideText}</p>
           </div>
         </aside>
       </div>

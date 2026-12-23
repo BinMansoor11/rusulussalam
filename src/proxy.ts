@@ -1,7 +1,7 @@
-import { createServerClient } from "@supabase/ssr";
-import { type NextRequest, NextResponse } from "next/server";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 import { secureCookies } from "@/lib/supabase/server";
+import { createServerClient } from "@supabase/ssr";
+import { type NextRequest, NextResponse } from "next/server";
 
 export async function proxy(request: NextRequest) {
   const { url, key } = getSupabaseConfig();
@@ -20,7 +20,8 @@ export async function proxy(request: NextRequest) {
         for (const { name, value, options } of cookiesToSet) {
           response.cookies.set(name, value, options);
         }
-        for (const [name, value] of Object.entries(headers)) response.headers.set(name, value);
+        for (const [name, value] of Object.entries(headers))
+          response.headers.set(name, value);
       },
     },
   });
@@ -30,7 +31,8 @@ export async function proxy(request: NextRequest) {
   const dashboard = path === "/dashboard" || path.startsWith("/dashboard/");
   if (request.method === "GET" && dashboard && !data?.claims.sub) {
     const redirect = NextResponse.redirect(new URL("/login", request.url));
-    for (const cookie of response.cookies.getAll()) redirect.cookies.set(cookie);
+    for (const cookie of response.cookies.getAll())
+      redirect.cookies.set(cookie);
     redirect.headers.set("Cache-Control", "private, no-store");
     return redirect;
   }
@@ -38,4 +40,6 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/", "/login", "/register", "/dashboard/:path*"] };
+export const config = {
+  matcher: ["/", "/login", "/register", "/dashboard/:path*"],
+};

@@ -1,44 +1,52 @@
 @import "tailwindcss";
 
+/* Theme: 60% white and gray, 30% near-black text, 10% accent color. */
 :root {
   color-scheme: light;
-  --background: #f7f4eb;
-  --foreground: #252d28;
-  --brand: #174c3a;
-  --surface: #fffdf7;
-  --sage: #e8efe5;
-  --muted: #526158;
-  --line: #d9ded2;
-  --gold: #b89b60;
-  --gold-ink: #6a5128;
+  --background: #f4f4f4;
+  --foreground: #111111;
+  --brand: #14573a;
+  --brand-light: #227a55;
+  --surface: #ffffff;
+  --tint: #e3f3ec;
+  --muted: #52525b;
+  --line: #e4e4ec;
+  --line-strong: #78798b;
+  --success: #e3f3ec;
 }
 
 @theme inline {
-  --radius-control: 8px;
-  --radius-card: 12px;
-  --radius-shell: 16px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-shell: 8px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
+  --color-brand-light: var(--brand-light);
   --color-surface: var(--surface);
-  --color-sage: var(--sage);
-  --color-gold: var(--gold);
-  --color-gold-ink: var(--gold-ink);
+  --color-tint: var(--tint);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-line-strong: var(--line-strong);
+  --color-success: var(--success);
+  --font-sans: var(--font-source-sans);
+  --font-display: var(--font-space-grotesk);
+}
+
+/* Compact density: every rem-based size and space scales from this. */
+html {
+  font-size: 14px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-source-sans), Arial, Helvetica, sans-serif;
 }
 
-html[lang="ur"] body, [lang="ur"] {
-  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
-  line-height: 1.75;
+html[lang="ur"] body, [lang="ur"], html[lang="ur"] .font-display {
+  font-family: var(--font-nastaliq), "Noto Sans Arabic", "Segoe UI", Tahoma, serif;
+  line-height: 2.1;
   letter-spacing: normal;
 }
 
@@ -51,7 +59,7 @@ html[lang="ur"] body, [lang="ur"] {
     flex: none;
     place-items: center;
     background: var(--brand);
-    color: #e5ce94;
+    color: #ffffff;
   }
 
   .brand-mark::before {
@@ -64,17 +72,15 @@ html[lang="ur"] body, [lang="ur"] {
   }
 
   .panel {
-    @apply min-w-0 rounded-card border border-line bg-surface p-5 sm:p-7;
-    box-shadow: 0 14px 34px -29px #174c3a70;
+    @apply min-w-0 rounded-card border border-line bg-surface p-4 sm:p-5;
   }
 
   .button {
-    @apply inline-flex min-h-11 max-w-full items-center justify-center rounded-control border border-transparent bg-brand px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-[#103829] disabled:cursor-not-allowed disabled:opacity-65;
-    box-shadow: 0 7px 15px -10px #0b3429;
+    @apply inline-flex min-h-11 max-w-full items-center justify-center rounded-control border border-transparent bg-brand px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-light disabled:cursor-not-allowed disabled:opacity-65;
   }
 
   .button-secondary {
-    @apply inline-flex min-h-11 max-w-full items-center justify-center rounded-control border border-[#bfcac0] bg-surface px-4 py-2 text-center text-sm font-semibold text-brand transition-colors hover:bg-sage disabled:opacity-65;
+    @apply inline-flex min-h-11 max-w-full items-center justify-center rounded-control border border-line bg-surface px-4 py-2 text-center text-sm font-semibold text-foreground transition-colors hover:bg-tint disabled:opacity-65;
   }
 
   .button-danger {
@@ -82,7 +88,7 @@ html[lang="ur"] body, [lang="ur"] {
   }
 
   .field {
-    @apply mt-1.5 block min-h-12 w-full min-w-0 rounded-control border border-[#a4b1a3] bg-white px-3.5 py-2.5 text-base text-foreground;
+    @apply mt-1.5 block min-h-12 w-full min-w-0 rounded-control border border-line-strong/60 bg-surface px-3 py-2 text-[16px] text-foreground sm:text-base;
   }
 
   select.field {
@@ -90,11 +96,25 @@ html[lang="ur"] body, [lang="ur"] {
   }
 
   .text-link {
-    @apply font-semibold text-brand underline decoration-gold-ink underline-offset-4 hover:decoration-2;
+    @apply font-semibold text-brand underline decoration-brand-light underline-offset-4 hover:decoration-2;
   }
 
   .site-shell {
     @apply mx-auto w-full max-w-[76rem] px-4 sm:px-8;
+  }
+
+  /* One full screen below the sticky header. */
+  .screen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 4rem);
+  }
+
+  /* Dims a tiled texture from public/textures so content on it stays readable. */
+  .texture {
+    background-color: #0f4d38;
+    background-size: 200px;
+    box-shadow: inset 0 0 0 100vmax #0f4d38a6;
   }
 
   .skip-link {
@@ -112,30 +132,29 @@ html[lang="ur"] body, [lang="ur"] {
   }
 
   .workspace {
-    @apply mx-auto w-full max-w-[73rem] space-y-5 px-4 py-7 sm:space-y-6 sm:px-8 sm:py-10;
+    @apply mx-auto w-full max-w-[73rem] space-y-3 px-4 py-4 sm:space-y-4 sm:px-8 sm:py-6;
   }
 
   .display-heading {
-    font-family: Georgia, Cambria, serif;
-    font-weight: 500;
-    letter-spacing: -0.045em;
+    font-family: var(--font-space-grotesk), var(--font-source-sans), sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
   }
 
   .workspace-heading {
-    @apply flex flex-wrap items-start justify-between gap-4 rounded-shell border border-line bg-sage p-5 sm:p-8;
-    background-image: radial-gradient(ellipse at top right, #fffdf7 0%, transparent 65%);
+    @apply flex flex-wrap items-end justify-between gap-4 border-b border-line pb-3;
   }
 
   .inset-list > li {
-    @apply min-w-0 rounded-control border border-line bg-[#f8faf5] p-3.5 sm:p-4;
+    @apply min-w-0 rounded-control border border-line bg-surface p-3.5 sm:p-4;
   }
 
   .empty-state {
-    @apply mt-4 rounded-control border border-dashed border-[#b7c4b5] bg-[#f5f7f0] px-4 py-5 text-sm text-muted;
+    @apply mt-4 rounded-control border border-dashed border-line-strong/40 bg-background px-4 py-5 text-sm text-muted;
   }
 
   .status-pill {
-    @apply inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-line bg-[#f2f3ed] px-3 py-1 text-sm font-semibold text-[#424e43];
+    @apply inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-line bg-background px-3 py-1 text-sm font-semibold text-muted;
   }
 
   .status-pill::before {
@@ -147,12 +166,12 @@ html[lang="ur"] body, [lang="ur"] {
     background: currentColor;
   }
 
-  .status-pill[data-tone="positive"] { @apply border-[#b8d0bf] bg-[#e8f1e8] text-[#24513a]; }
+  .status-pill[data-tone="positive"] { @apply border-[#bfe3d2] bg-success text-[#14573a]; }
   .status-pill[data-tone="attention"] { @apply border-[#e1cfa5] bg-[#f8efd9] text-[#70531c]; }
   .status-pill[data-tone="danger"] { @apply border-[#e2bdb6] bg-[#faebe6] text-[#812e29]; }
 
   .notice {
-    @apply rounded-control border border-line bg-sage px-4 py-3 text-sm text-brand;
+    @apply rounded-control border border-line bg-tint px-4 py-3 text-sm text-foreground;
   }
 
   .notice[role="alert"] {
@@ -168,10 +187,10 @@ html[lang="ur"] body, [lang="ur"] {
     position: relative;
     isolation: isolate;
     background:
-      radial-gradient(ellipse at center, transparent 16%, #0e3027b3 100%),
-      repeating-conic-gradient(from 22.5deg, #e5ce942b 0deg 1.5deg, transparent 1.5deg 45deg) center / 72px 72px,
-      repeating-conic-gradient(from 22.5deg, #e5ce941a 0deg 1.5deg, transparent 1.5deg 45deg) calc(50% + 36px) calc(50% + 36px) / 72px 72px,
-      radial-gradient(ellipse at center, #32624e, #153e32 76%);
+      radial-gradient(ellipse at center, transparent 16%, #06231799 100%),
+      repeating-conic-gradient(from 22.5deg, #ffffff24 0deg 1.5deg, transparent 1.5deg 45deg) center / 72px 72px,
+      repeating-conic-gradient(from 22.5deg, #ffffff17 0deg 1.5deg, transparent 1.5deg 45deg) calc(50% + 36px) calc(50% + 36px) / 72px 72px,
+      radial-gradient(ellipse at center, #227a55, #14573a 76%);
   }
 
   .arch-art::before {
@@ -179,40 +198,40 @@ html[lang="ur"] body, [lang="ur"] {
     content: "";
     position: absolute;
     inset: 0.85rem;
-    border: 1px solid #b89b6077;
+    border: 1px solid #ffffff4d;
   }
 
   .arch-art__medallion {
     position: relative;
     width: min(36%, 8rem);
     aspect-ratio: 1;
-    border: 1px solid #e5ce94b3;
-    background: #174c3ab8;
-    box-shadow: inset 0 0 0 5px #174c3a, inset 0 0 0 6px #b89b6077;
+    border: 1px solid #ffffffb3;
+    background: #14573ab8;
+    box-shadow: inset 0 0 0 5px #14573a, inset 0 0 0 6px #ffffff4d;
   }
 
   .arch-art__medallion::before,
   .arch-art__medallion::after {
     content: "";
     position: absolute;
-    border: 1px solid #e5ce94b3;
+    border: 1px solid #ffffffb3;
     transform: rotate(45deg);
   }
 
   .arch-art__medallion::before {
     inset: 0;
-    box-shadow: inset 0 0 0 5px #174c3a, inset 0 0 0 6px #b89b6077;
+    box-shadow: inset 0 0 0 5px #14573a, inset 0 0 0 6px #ffffff4d;
   }
 
   .arch-art__medallion::after {
     inset: 38%;
-    background: var(--gold);
+    background: #ffffff;
   }
 
   .auth-illustration {
     @apply hidden flex-col justify-between bg-brand p-7 text-white md:flex lg:p-9;
-    background-image: radial-gradient(ellipse at 20% 100%, #487963, transparent 70%),
-      repeating-linear-gradient(45deg, transparent 0 24px, #e5ce9410 25px 26px, transparent 27px 52px);
+    background-image: radial-gradient(ellipse at 20% 100%, #227a55, transparent 70%),
+      repeating-linear-gradient(45deg, transparent 0 24px, #ffffff10 25px 26px, transparent 27px 52px);
   }
 
   .auth-illustration .arch-art {
@@ -221,11 +240,33 @@ html[lang="ur"] body, [lang="ur"] {
   }
 }
 
+/* Nastaliq is tall: keep this outside @layer so it beats Tailwind leading-* utilities. */
+p:lang(ur),
+textarea:lang(ur) {
+  line-height: 2.3;
+}
+
 .display-heading:lang(ur) {
   font-family: inherit;
   font-weight: 700;
   letter-spacing: normal;
-  line-height: 1.35;
+  line-height: 1.9;
+}
+
+/* Bold Nastaliq looks much bigger than Latin text, so headings and bold text are a step smaller. */
+:lang(ur) {
+  --text-lg: 1rem;
+  --text-xl: 1.1rem;
+  --text-2xl: 1.3rem;
+  --text-3xl: 1.6rem;
+}
+
+:is(.font-semibold, .button, .button-secondary, .button-danger, .text-link, .status-pill):lang(ur):not(.text-xs, .text-base, .text-lg, .text-xl, .text-2xl, .display-heading) {
+  font-size: 0.85rem;
+}
+
+.hero-title:lang(ur) {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
 }
 
 :focus-visible {

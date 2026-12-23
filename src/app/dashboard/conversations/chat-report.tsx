@@ -50,8 +50,8 @@ export function ChatReport({ id, locale, online, refresh }: {
   }
 
   return (
-    <details className="rounded-control border border-line bg-background px-3 sm:px-4">
-      <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold text-brand">{copy.report}</summary>
+    <details className="rounded-control border border-line bg-surface px-3 sm:px-4">
+      <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold text-foreground">{copy.report}</summary>
       <p className="mt-3 text-sm text-muted">{copy.reportNotice}</p>
       <form method="post" onSubmit={report} className="my-4 grid max-w-lg gap-3">
         <label className="text-sm font-medium">
@@ -70,7 +70,7 @@ export function ChatReport({ id, locale, online, refresh }: {
           {pending ? copy.submitting : copy.report}
         </button>
       </form>
-      {feedback === "saved" && <p role="status" className="mt-3 text-sm text-brand">{copy.reportSaved}</p>}
+      {feedback === "saved" && <p role="status" className="mt-3 text-sm text-foreground">{copy.reportSaved}</p>}
       {(feedback === "failed" || feedback === "invalid") && (
         <p role="alert" className="mt-3 text-sm text-red-900">
           {feedback === "failed" ? copy.reportFailed : copy.invalidReport}

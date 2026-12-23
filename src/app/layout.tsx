@@ -1,18 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Nastaliq_Urdu, Source_Sans_3, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { getSiteLanguage } from "./ui/locale";
 import { SiteNav } from "./ui/site-nav";
 import { getSignedInProfile, isSignedIn, volunteerApplicationStatus } from "@/lib/auth";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const sourceSans = Source_Sans_3({
+  variable: "--font-source-sans",
+  weight: ["400", "600"],
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Not preloaded: the browser downloads it only when Urdu text is shown.
+const nastaliq = Noto_Nastaliq_Urdu({
+  variable: "--font-nastaliq",
+  subsets: ["arabic"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -26,7 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={language}
       dir={language === "ur" ? "rtl" : "ltr"}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${sourceSans.variable} ${spaceGrotesk.variable} ${nastaliq.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main-content" className="button skip-link">

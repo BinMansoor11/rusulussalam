@@ -24,11 +24,11 @@ test("public and visitor layouts, keyboard focus, and authentication in Chrome",
         { name: "prefers-reduced-motion", value: "reduce" },
       ] });
       await visitor.navigate("/");
-      await visitor.expect("document.readyState==='complete' && !!document.querySelector('.arch-art')", "Landing unavailable");
+      await visitor.expect("document.readyState==='complete' && !!document.querySelector('[data-preview]')", "Landing unavailable");
       await visitor.expect(`document.title==='Purpose of Life' && !!document.querySelector('main a[href="/register"]') && !!document.querySelector('main a[href="/login"]')`,
         "Guest branding or account actions missing");
-      assert.ok(await visitor.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(247, 244, 235)'"),
-        "The ivory theme failed under the system dark preference");
+      assert.ok(await visitor.evaluate("getComputedStyle(document.body).backgroundColor==='rgb(244, 244, 244)'"),
+        "The light theme failed under the system dark preference");
       assert.ok(await visitor.evaluate("parseFloat(getComputedStyle(document.querySelector('main .button')).transitionDuration)<0.001"),
         "Reduced motion did not suppress button transitions");
       await visitor.screenshot("landing-desktop");

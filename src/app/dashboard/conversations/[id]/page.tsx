@@ -32,7 +32,7 @@ export default async function ConversationPage({ params, searchParams }: PagePro
 
   return (
     <main lang={locale} dir={locale === "ur" ? "rtl" : "ltr"}
-      className="workspace">
+      className="workspace !space-y-3 !py-4">
       <Link href="/dashboard" className="button-secondary gap-2">
         <span aria-hidden="true" className="rtl:rotate-180">←</span>{copy.back}
       </Link>
@@ -42,11 +42,11 @@ export default async function ConversationPage({ params, searchParams }: PagePro
             interfaceLanguage={locale} ownPublicId={profile.public_id} endFailed={notice === "end-failed"} />
           <Chat key={`${conversation.id}:${profile.public_id}`} id={conversation.id}
             initialStatus={conversation.status} role={profile.role} publicId={profile.public_id}
-            locale={locale} assigned={conversation.volunteerPublicId !== null} />
+            locale={locale} language={conversation.language} assigned={conversation.volunteerPublicId !== null} />
         </div>
       ) : (
         <section className="panel">
-          <h1 className="text-xl font-semibold text-brand">{copy.title}</h1>
+          <h1 className="text-xl font-semibold text-foreground">{copy.title}</h1>
           <p className="mt-3 text-sm text-red-900" role="alert">{copy.loadFailed}</p>
           <StatusRefresh label={copy.refresh} pendingLabel={copy.refreshing} />
         </section>

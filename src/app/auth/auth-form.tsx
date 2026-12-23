@@ -14,7 +14,7 @@ export function AuthForm({ mode, language }: { mode: "login" | "register"; langu
   const [state, action, pending] = useActionState(signingUp ? register : login, initialState);
   const copy = authCopy[language];
   const form = (
-    <form action={action} className="mt-7 space-y-4" aria-busy={pending}>
+    <form action={action} className="mt-4 space-y-3" aria-busy={pending}>
       {signingUp && <>
         <FieldLabel id="fullName" label={language === "ur" ? "پورا نام" : "Full name"}>
           <input id="fullName" name="fullName" autoComplete="name" className="field" defaultValue={state.fullName} maxLength={120} required />
@@ -60,8 +60,8 @@ export function AuthForm({ mode, language }: { mode: "login" | "register"; langu
   );
   if (!state.notice) return form;
   return (
-    <div className="mt-6 rounded-card border border-line bg-sage p-5">
-      <h2 className="text-xl font-semibold text-brand">{copy.verify}</h2>
+    <div className="mt-6 rounded-card border border-line bg-tint p-5">
+      <h2 className="text-xl font-semibold text-foreground">{copy.verify}</h2>
       <p role="status" className="mt-2 text-sm leading-relaxed text-muted">{copy.verification}</p>
       <details className="mt-3">
         <summary className="text-link min-h-11 cursor-pointer py-2 text-sm">{copy.differentEmail}</summary>

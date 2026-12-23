@@ -25,6 +25,7 @@ test("administrator dashboard and report review in Chrome", { timeout: 120000 },
       await admin.cdp("Page.bringToFront");
       await admin.navigate("/dashboard");
       await admin.expect("location.pathname==='/dashboard/admin'", "Bootstrapped administrator did not reach the admin route");
+      await admin.navigate(`${path}?view=reports`);
       try {
         await admin.expect(admin.text("No reports in this view."), "Administrator report list did not render its empty state", 5000);
       } catch (error) {
@@ -52,7 +53,7 @@ test("administrator dashboard and report review in Chrome", { timeout: 120000 },
       await applicant.expect(applicant.text("This page could not be found"), "Visitor reached admin route");
       assert.ok(!(await applicant.evaluate(applicant.text(evidence))), "Visitor received report details");
       await admin.cdp("Page.bringToFront");
-      await admin.navigate(path);
+      await admin.navigate(`${path}?view=reports`);
       const reportStatus = status => "Array.from(document.querySelectorAll('summary')).some(row => " +
         "row.innerText.includes('Other') && row.innerText.includes(" + JSON.stringify(status) + "))";
       await admin.expect(reportStatus("Pending"), "Pending report missing");

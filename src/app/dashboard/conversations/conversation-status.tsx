@@ -25,8 +25,8 @@ export function ConversationStatus({ conversation, details = false, endFailed = 
   const Heading = details ? "h1" : "h2";
 
   return (
-    <section lang={locale} dir={locale === "ur" ? "rtl" : "ltr"} className={`panel ${status === "waiting" ? "bg-sage" : ""}`}>
-      <Heading className="display-heading text-2xl text-brand sm:text-3xl">{copy.title}</Heading>
+    <section lang={locale} dir={locale === "ur" ? "rtl" : "ltr"} className={`panel ${status === "waiting" ? "bg-tint" : details ? "lg:sticky lg:top-20" : ""}`}>
+      <Heading className="display-heading text-lg text-foreground sm:text-2xl">{copy.title}</Heading>
       <div role="status" className="mt-4">
         <StatusPill tone={status === "waiting" ? "attention" : status === "active" ? "positive" : undefined}>{copy[status]}</StatusPill>
         {unread > 0 && <span className="ms-2"><StatusPill tone="attention">{unreadLabel(unread, locale)}</StatusPill></span>}

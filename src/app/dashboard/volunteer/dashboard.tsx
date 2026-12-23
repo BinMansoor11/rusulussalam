@@ -2,7 +2,7 @@ import Link from "next/link";
 import { logout } from "@/app/auth/actions";
 import { getMyConversations, type Language, type UserClient } from "@/lib/conversations";
 import { parseVolunteerSettings } from "@/lib/volunteer";
-import { EmptyState, Notice, PageHeading, StatusPill } from "@/app/ui/primitives";
+import { Avatar, EmptyState, Notice, PageHeading, Stat, StatusPill } from "@/app/ui/primitives";
 import { conversationCopy, languageNames } from "../conversations/copy";
 import { DashboardMessageRefresh } from "../conversations/dashboard-message-refresh";
 import { getUnreadCounts, unreadLabel } from "../conversations/unread";
@@ -33,7 +33,7 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
       className="workspace">
       <DashboardMessageRefresh topics={active?.map(chat => chat.id).sort().join(",") ?? ""} />
       <PageHeading title={copy.title} description={<span className="flex flex-wrap items-center gap-3">
-        <bdi className="font-mono text-sm font-semibold text-brand">{publicId}</bdi>
+        <bdi className="font-mono text-sm font-semibold text-foreground">{publicId}</bdi>
         {settings && <StatusPill tone={settings.available ? "positive" : undefined}>{settings.available ? copy.available : copy.unavailable}</StatusPill>}
       </span>} actions={
         <form action={logout}>
@@ -41,39 +41,61 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
         </form>
       } />
       {notice === "signout-failed" && <Notice error>{copy.signOutFailed}</Notice>}
-      <section className="panel flex flex-wrap items-end justify-between gap-5">
-        {active && settings?.capacity && <dl>
-          <dt className="text-sm font-semibold text-muted">{capacityLabel}</dt>
-          <dd className="mt-1 text-xl font-semibold text-brand"><bdi>{active.length} / {settings.capacity}</bdi></dd>
-        </dl>}
-        <form action={setVolunteerLanguage} className="flex flex-wrap items-end gap-3">
-          <label className="text-sm font-medium" htmlFor="interface-language">
-            {copy.interfaceLanguage}
-            <select key={language} id="interface-language" name="interfaceLanguage" className="field" defaultValue={language}>
-              {languages.map(option => <option key={option} value={option} lang={option}>{languageNames[option]}</option>)}
-            </select>
-          </label>
-          <SubmitButton label={copy.changeLanguage} pendingLabel={copy.changingLanguage} className="button-secondary" />
-        </form>
-      </section>
-      <div className="grid items-start gap-5 md:grid-cols-[1fr_1.15fr]">
+      <div className="grid gap-4 sm:grid-cols-3">
+        {active && <Stat icon="chat" label={copy.active} value={active.length} />}
+        {active && settings?.capacity && <Stat icon="users" label={capacityLabel} value={`${active.length} / ${settings.capacity}`} />}
+        {unread.size > 0 && <Stat icon="clock" label={language === "ur" ? "نئے پیغامات" : "Unread messages"} value={[...unread.values()].reduce((sum, count) => sum + count, 0)} />}
+      </div>
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <section className="panel">
-          <h2 className="display-heading text-2xl text-brand">{copy.settings}</h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="display-heading text-lg text-foreground">{copy.active}</h2>
+            {active && <span className="rounded-md bg-background px-2 text-sm" role="status">{active.length}</span>}
+          </div>
+          {!active ? <Notice className="mt-3" error>{copy.activeFailed}</Notice> :
+            active.length === 0 ? <EmptyState>{copy.activeEmpty}</EmptyState> : (
+              <ul className="inset-list mt-4 space-y-3">
+                {active.map(chat => (
+                  <li key={chat.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <Avatar publicId={chat.visitorPublicId} />
+                      <div>
+                      <bdi className="font-mono">{chat.visitorPublicId}</bdi>
+                      <p className="mt-2 flex flex-wrap items-center gap-2 text-muted">
+                        <StatusPill tone="positive">{copy.activeLabel}</StatusPill>
+                        <span lang={chat.language}>{languageNames[chat.language]}</span>
+                        {unread.has(chat.id) && <span role="status">
+                          <StatusPill tone="attention">{unreadLabel(unread.get(chat.id) ?? 0, language)}</StatusPill>
+                        </span>}
+                      </p>
+                      </div>
+                    </div>
+                    <Link href={`/dashboard/conversations/${chat.id}`} className="button-secondary">{conversationCopy[language].view}</Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+        </section>
+        <div className="space-y-4">
+        <section className="panel">
+          <h2 className="display-heading text-lg text-foreground">{copy.settings}</h2>
           {!settings ? <Notice className="mt-3" error>{copy.settingsFailed}</Notice> : (
-            <form action={saveVolunteerSettings} key={JSON.stringify(settings)} className="mt-4 space-y-4">
-              <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-control border border-line bg-sage p-3 text-sm font-semibold">
+            <form action={saveVolunteerSettings} key={JSON.stringify(settings)} className="mt-3 space-y-3">
+              <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-control border border-line bg-tint p-3 text-sm font-semibold">
                 <input type="checkbox" role="switch" name="availability" defaultChecked={settings.available} className="size-5 shrink-0 accent-brand" />
                 {copy.toggle}
               </label>
               <fieldset>
                 <legend className="text-sm font-medium">{copy.languages}</legend>
+                <div className="grid grid-cols-2 gap-x-2">
                 {Object.entries(languageNames).map(([option, label]) => (
-                  <label key={option} className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 rounded-control border border-line bg-background px-3 text-sm">
+                  <label key={option} className="mt-2 flex min-h-10 cursor-pointer items-center gap-3 rounded-control border border-line bg-background px-3 text-sm">
                     <input type="checkbox" name="supportedLanguages" value={option}
                       defaultChecked={settings.languages.some(language => language === option)} className="size-5 accent-brand" />
                     <span lang={option}>{label}</span>
                   </label>
                 ))}
+                </div>
               </fieldset>
               <SubmitButton label={copy.save} pendingLabel={copy.saving} className="button" />
             </form>
@@ -83,31 +105,17 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
           {notice === "volunteer-save-failed" && <Notice className="mt-3" error>{copy.saveFailed}</Notice>}
         </section>
         <section className="panel">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="display-heading text-2xl text-brand">{copy.active}</h2>
-            {active && <span className="rounded-md bg-background px-2 text-sm" role="status">{active.length}</span>}
-          </div>
-          {!active ? <Notice className="mt-3" error>{copy.activeFailed}</Notice> :
-            active.length === 0 ? <EmptyState>{copy.activeEmpty}</EmptyState> : (
-              <ul className="inset-list mt-4 space-y-3">
-                {active.map(chat => (
-                  <li key={chat.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
-                    <div>
-                      <bdi className="font-mono">{chat.visitorPublicId}</bdi>
-                      <p className="mt-2 flex flex-wrap items-center gap-2 text-muted">
-                        <StatusPill tone="positive">{copy.activeLabel}</StatusPill>
-                        <span lang={chat.language}>{languageNames[chat.language]}</span>
-                        {unread.has(chat.id) && <span role="status">
-                          <StatusPill tone="attention">{unreadLabel(unread.get(chat.id) ?? 0, language)}</StatusPill>
-                        </span>}
-                      </p>
-                    </div>
-                    <Link href={`/dashboard/conversations/${chat.id}`} className="button-secondary">{conversationCopy[language].view}</Link>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <form action={setVolunteerLanguage} className="flex flex-wrap items-end gap-3">
+            <label className="text-sm font-medium" htmlFor="interface-language">
+              {copy.interfaceLanguage}
+              <select key={language} id="interface-language" name="interfaceLanguage" className="field" defaultValue={language}>
+                {languages.map(option => <option key={option} value={option} lang={option}>{languageNames[option]}</option>)}
+              </select>
+            </label>
+            <SubmitButton label={copy.changeLanguage} pendingLabel={copy.changingLanguage} className="button-secondary" />
+          </form>
         </section>
+        </div>
       </div>
       <StatusRefresh intervalMs={active?.length ? undefined : 20000} label={conversationCopy[language].refresh} pendingLabel={conversationCopy[language].refreshing} />
     </main>

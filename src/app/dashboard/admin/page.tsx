@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { logout } from "@/app/auth/actions";
 import { getDashboardProfile } from "@/lib/auth";
 import { isConversationId } from "@/lib/conversations";
 import { preferredLanguage } from "@/lib/language-preference";
@@ -11,9 +10,11 @@ import { getSiteLanguage } from "@/app/ui/locale";
 import { chatCopy } from "../conversations/chat-copy";
 import { languageNames } from "../conversations/copy";
 import { SubmitButton } from "../submit-button";
-import { reviewReport, setAdminLanguage } from "./actions";
-import { Assignments, type AssignmentData } from "./assignments";
-import { adminCopy, assignmentCopy } from "./copy";
+import { reviewReport } from "./actions";
+import { Assignments } from "./assignments";
+import { adminCopy } from "./copy";
+import { AdminShell, getAdminNavData, viewTitle } from "./shell";
+import { isAdminView } from "./views";
 import { isReviewStatus, isTimestamp, parseReports, reviewStatuses } from "./reports";
 
 export const metadata: Metadata = { title: "Administrator dashboard" };
@@ -26,7 +27,9 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/dashb
   if (profile?.role !== "admin") notFound();
   const language = await getSiteLanguage(await preferredLanguage(profile.public_id));
   const copy = adminCopy[language];
-  const { status, before, beforeId, notice, report: focused } = await searchParams;
+  const { status, before, beforeId, notice, report: focused, view: requested } = await searchParams;
+  // Report links and filters open the reports section even without ?view=.
+  const view = isAdminView(requested) ? requested : status || before || focused ? "reports" : "overview";
   const filter = status === "pending" || isReviewStatus(status) ? status : undefined;
   const cursor = isTimestamp(before) && isConversationId(beforeId) ? { p_before: before, p_before_id: beforeId } : {};
   const { data, error } = await client.rpc("admin_list_reports", {
@@ -38,44 +41,24 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/dashb
   const dateFormat = new Intl.DateTimeFormat(language === "ur" ? "ur-PK" : "en-GB", {
     dateStyle: "medium", timeStyle: "short", timeZone: "UTC",
   });
-  const newest = filter ? `${path}?status=${filter}` : path;
+  const newest = filter ? `${path}?view=reports&status=${filter}` : `${path}?view=reports`;
   const older = reports && reports.length > PAGE_SIZE && last &&
-    `${path}?${new URLSearchParams({ ...(filter && { status: filter }), before: last.created, beforeId: last.id })}`;
+    `${path}?${new URLSearchParams({ view: "reports", ...(filter && { status: filter }), before: last.created, beforeId: last.id })}`;
   const reviewError = notice === "review-invalid" ? copy.reviewInvalid : notice === "review-failed" ? copy.reviewFailed : null;
   const focusedVisible = page?.some(report => report.id === focused);
-  const assignmentResult = await client.rpc("admin_assignment_dashboard");
+  const nav = await getAdminNavData(client);
 
   return (
-    <main lang={language} dir={language === "ur" ? "rtl" : "ltr"}
-      className="workspace">
-      <PageHeading title={copy.title} description={
-        <span className="flex flex-wrap items-center gap-2">{copy.publicId} <bdi className="rounded-md border border-line bg-surface px-2 py-1 font-mono text-sm text-foreground">{profile.public_id}</bdi></span>
-      } actions={
-        <div className="flex flex-wrap items-end gap-3">
-          <form action={setAdminLanguage} className="flex flex-wrap items-end gap-2">
-            <label className="text-sm font-medium">
-              {copy.locale}
-              <select key={language} name="interfaceLanguage" defaultValue={language} className="field">
-                <option value="en" lang="en">English</option>
-                <option value="ur" lang="ur">اردو</option>
-              </select>
-            </label>
-            <SubmitButton label={copy.apply} pendingLabel={copy.saving} className="button-secondary" />
-          </form>
-          <form action={logout}>
-            <SubmitButton label={copy.signOut} pendingLabel={copy.signingOut} className="button-secondary" />
-          </form>
-        </div>
-      } />
+    <AdminShell language={language} current={view} publicId={profile.public_id} nav={nav}>
+      <PageHeading title={viewTitle(language, view)} />
       {notice === "signout-failed" && <Notice error>{copy.signOutFailed}</Notice>}
+      {view !== "reports" && <Assignments language={language} view={view} data={nav.data} notice={notice} />}
 
-      <Link href="/dashboard/admin/history" className="button-secondary">{assignmentCopy[language].history}</Link>
-      <Assignments language={language} data={assignmentResult.error ? null : assignmentResult.data as AssignmentData} notice={notice} />
-
-      <section className="panel" aria-labelledby="reports-heading">
+      {view === "reports" && <section className="panel" aria-labelledby="reports-heading">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="display-heading text-2xl text-brand sm:text-3xl" id="reports-heading">{copy.reports}</h2>
+          <h2 className="display-heading text-lg text-foreground sm:text-2xl" id="reports-heading">{copy.reports}</h2>
           <form action={path} className="flex flex-wrap items-end gap-3">
+            <input type="hidden" name="view" value="reports" />
             <label className="text-sm font-medium">
               {copy.filter}
               <select key={filter ?? "all"} name="status" defaultValue={filter ?? ""} className="field">
@@ -98,14 +81,14 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/dashb
             {page.map(report => (
               <li key={report.id} id={`report-${report.id}`} className="py-3">
                 <details open={report.id === focused || undefined}>
-                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-brand">
+                  <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-foreground">
                     <span>{chatCopy[language].reasons[report.reason]}</span>{" "}
                     <StatusPill tone={report.status === "escalated" ? "danger" : report.status === "reviewed" ? "positive" : report.status === "pending" ? "attention" : undefined}>{copy.status[report.status]}</StatusPill>
                     <span className="mx-2 font-normal text-muted">
                       <time dateTime={report.created}>{dateFormat.format(new Date(report.created))} UTC</time>
                     </span>
                   </summary>
-                  {report.id === focused && notice === "reviewed" && <p role="status" className="mt-3 text-sm text-brand">{copy.reviewed}</p>}
+                  {report.id === focused && notice === "reviewed" && <p role="status" className="mt-3 text-sm text-foreground">{copy.reviewed}</p>}
                   {report.id === focused && reviewError && <p role="alert" className="mt-3 text-sm text-red-900">{reviewError}</p>}
                   <div className="mt-3 grid gap-4 md:grid-cols-2">
                     <div className="min-w-0 space-y-3">
@@ -164,8 +147,7 @@ export default async function AdminDashboard({ searchParams }: PageProps<"/dashb
             {older && <Link href={older} className="button-secondary" prefetch={false}>{copy.older}</Link>}
           </nav>
         )}
-      </section>
-
-    </main>
+      </section>}
+    </AdminShell>
   );
 }

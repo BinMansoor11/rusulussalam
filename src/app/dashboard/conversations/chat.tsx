@@ -10,13 +10,14 @@ import { conversationCopy } from "./copy";
 import { MESSAGE_LIMIT, parseMessage, type Participant } from "./messages";
 import { useChat } from "./use-chat";
 
-export function Chat({ id, initialStatus, role, publicId, locale, assigned }: {
+export function Chat({ id, initialStatus, role, publicId, locale, assigned, language }: {
   id: string;
   initialStatus: Conversation["status"];
   role: Participant;
   publicId: string;
   locale: Language;
   assigned: boolean;
+  language: Conversation["language"];
 }) {
   const chat = useChat(id, initialStatus);
   const copy = chatCopy[locale];
@@ -49,6 +50,17 @@ export function Chat({ id, initialStatus, role, publicId, locale, assigned }: {
       node.scrollTop = node.scrollHeight;
     }
   }, [chat.messages]);
+
+  // The log fills the remaining height, so stay at the newest message when that height changes.
+  useEffect(() => {
+    const node = log.current;
+    if (!node) return;
+    const observer = new ResizeObserver(() => {
+      if (followLatest.current) node.scrollTop = node.scrollHeight;
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [status]);
 
   useEffect(() => {
     const node = log.current;
@@ -146,69 +158,87 @@ export function Chat({ id, initialStatus, role, publicId, locale, assigned }: {
   if (chat.accessLost) return <p className="panel" role="alert">{copy.unavailable}</p>;
 
   return (
-    <section className="panel space-y-4" aria-labelledby="messages-heading">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-        <h2 id="messages-heading" className="display-heading text-2xl text-brand sm:text-3xl">{copy.messages}</h2>
+    <section className={`panel flex flex-col overflow-hidden !p-0 ${status === "waiting" ? "" : "h-[calc(100dvh-10rem)] min-h-[26rem] max-lg:order-first"}`}
+      aria-labelledby="messages-heading">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2 sm:px-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span aria-hidden="true" className="brand-mark !rounded-full" />
+          <div className="min-w-0">
+            <h2 id="messages-heading" className="display-heading text-xl text-foreground">{copy.messages}</h2>
+          </div>
+        </div>
         <button type="button" className="button-secondary" onClick={chat.refresh} disabled={!chat.online}>
           {conversationCopy[locale].refresh}
         </button>
+      </header>
+      <p className="border-b border-line bg-tint px-4 py-1.5 text-xs text-muted sm:px-5">{copy.peerSupport}</p>
+      <div className="flex min-h-0 flex-1 flex-col gap-3 bg-background p-3 sm:px-5">
+        {!chat.online ? <Notice>{copy.offline}</Notice> :
+          chat.syncError ? <Notice error>{copy.syncFailed}</Notice> :
+          !chat.connected && status !== "ended" && status !== "flagged" &&
+            <Notice>{copy.reconnecting}</Notice>}
+        {status !== "waiting" && (
+          <>
+            {chat.hasOlder && (
+              <button type="button" onClick={loadOlder} disabled={loadingOlder || !chat.online}
+                className="button-secondary mx-auto !flex">
+                {loadingOlder ? copy.loadingOlder : copy.older}
+              </button>
+            )}
+            {olderError && <Notice error>{copy.olderFailed}</Notice>}
+            {chat.loading ? <Notice>{copy.loading}</Notice> :
+              !chat.messages.length && !chat.syncError && <EmptyState>{copy.empty}</EmptyState>}
+            <div ref={log} tabIndex={chat.messages.length ? 0 : undefined} role="log" aria-labelledby="messages-heading"
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+              onScroll={event => {
+                const node = event.currentTarget;
+                followLatest.current = node.scrollHeight - node.scrollTop - node.clientHeight < 60;
+              }}>
+              {/* Always left to right, so your own messages stay on the right in Urdu too. */}
+              <ol dir="ltr" className="space-y-4 pr-1">
+                {chat.messages.map(message => {
+                  const mine = message.role === role && message.publicId === publicId;
+                  return (
+                    <li key={message.id} className={`flex items-end gap-2 ${mine ? "flex-row-reverse" : ""}`}>
+                      <span aria-hidden="true" className={`hidden size-8 shrink-0 place-items-center rounded-full font-display text-xs font-semibold sm:grid ${mine ? "bg-brand-light text-white" : "bg-line text-brand"}`}>
+                        {message.publicId.slice(4, 6)}
+                      </span>
+                      <div className={`flex min-w-0 max-w-[85%] flex-col gap-1 sm:max-w-[72%] ${mine ? "items-end" : "items-start"}`}>
+                        <div className={`max-w-full rounded-shell px-4 py-2.5 ${mine ? "rounded-ee-sm bg-brand text-white" : "rounded-es-sm border border-line bg-surface"}`}>
+                          <p dir="auto" lang={language === "ur" ? "ur" : undefined} className="whitespace-pre-wrap [overflow-wrap:anywhere]">{message.content}</p>
+                        </div>
+                        <p dir={locale === "ur" ? "rtl" : "ltr"} className="flex flex-wrap items-center gap-x-1 text-xs text-muted">
+                          <bdi>{message.publicId}</bdi>
+                          {" · "}<time dateTime={message.createdAt}>{timeFormat.format(new Date(message.createdAt))}</time>
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </>
+        )}
       </div>
-      <p className="text-sm text-muted">{copy.peerSupport}</p>
-      {!chat.online ? <Notice>{copy.offline}</Notice> :
-        chat.syncError ? <Notice error>{copy.syncFailed}</Notice> :
-        !chat.connected && status !== "ended" && status !== "flagged" &&
-          <Notice>{copy.reconnecting}</Notice>}
-      {status !== "waiting" && (
-        <>
-          {chat.hasOlder && (
-            <button type="button" onClick={loadOlder} disabled={loadingOlder || !chat.online}
-              className="button-secondary">
-              {loadingOlder ? copy.loadingOlder : copy.older}
-            </button>
-          )}
-          {olderError && <Notice error>{copy.olderFailed}</Notice>}
-          {chat.loading ? <Notice>{copy.loading}</Notice> :
-            !chat.messages.length && !chat.syncError && <EmptyState>{copy.empty}</EmptyState>}
-          <div ref={log} tabIndex={chat.messages.length ? 0 : undefined} role="log" aria-labelledby="messages-heading"
-            className={`max-h-[min(40dvh,28rem)] overflow-y-auto overscroll-contain rounded-card bg-[#f0f2e9] sm:max-h-[min(42dvh,30rem)] ${chat.messages.length ? "border border-line p-2.5 sm:p-4" : ""}`}
-            onScroll={event => {
-              const node = event.currentTarget;
-              followLatest.current = node.scrollHeight - node.scrollTop - node.clientHeight < 60;
-            }}>
-            <ol className="space-y-3">
-              {chat.messages.map(message => {
-                const mine = message.role === role && message.publicId === publicId;
-                return (
-                  <li key={message.id} className={mine ? "flex justify-end" : "flex justify-start"}>
-                    <div className={`min-w-0 max-w-[91%] rounded-card px-3 py-2.5 sm:max-w-[78%] sm:px-4 ${mine ? "rounded-ee-sm bg-brand text-white" : "rounded-es-sm border border-line bg-surface"}`}>
-                      <p className="flex flex-wrap items-center gap-x-1 text-xs opacity-90">
-                        <bdi>{message.publicId}</bdi>
-                        {" · "}<time dateTime={message.createdAt}>{timeFormat.format(new Date(message.createdAt))}</time>
-                      </p>
-                      <p dir="auto" className="mt-1 whitespace-pre-wrap [overflow-wrap:anywhere]">{message.content}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </>
-      )}
-      {status === "active" ? (
-        <form method="post" onSubmit={send} className="rounded-card border border-line bg-background p-3 sm:p-4" aria-busy={sending}>
-          <label htmlFor="message" className="block text-sm font-medium">{copy.message}</label>
-          <textarea id="message" dir="auto" required rows={3}
-            className="field resize-y" value={draft} onChange={event => setDraft(event.target.value)}
-            readOnly={sending} />
-          <button type="submit" className="button mt-3 w-full sm:w-auto" disabled={!canSend || sending}>
-            {sending ? copy.sending : copy.send}
-          </button>
-        </form>
-      ) : status !== "waiting" && <Notice>{copy.closed}</Notice>}
-      {sendError && <Notice error>
-        {sendError === "invalid" ? copy.invalid : sendError === "closed" ? copy.closed : copy.sendFailed}
-      </Notice>}
-      {(assigned || status === "active") && <ChatReport id={id} locale={locale} online={chat.online} refresh={chat.refresh} />}
+      <footer className="max-h-[65%] shrink-0 space-y-2 overflow-y-auto border-t border-line p-3 sm:px-5">
+        {status === "active" ? (
+          <form method="post" onSubmit={send} aria-busy={sending}>
+            <label htmlFor="message" className="block text-sm font-semibold">{copy.message}</label>
+            <div className="flex items-end gap-2">
+              <textarea id="message" dir="auto" lang={language === "ur" ? "ur" : undefined} required rows={1}
+                className="field flex-1 resize-none" value={draft} onChange={event => setDraft(event.target.value)}
+                readOnly={sending} />
+              <button type="submit" className="button min-h-12 sm:px-7" disabled={!canSend || sending}>
+                {sending ? copy.sending : copy.send}
+              </button>
+            </div>
+          </form>
+        ) : status !== "waiting" && <Notice>{copy.closed}</Notice>}
+        {sendError && <Notice error>
+          {sendError === "invalid" ? copy.invalid : sendError === "closed" ? copy.closed : copy.sendFailed}
+        </Notice>}
+        {(assigned || status === "active") && <ChatReport id={id} locale={locale} online={chat.online} refresh={chat.refresh} />}
+      </footer>
     </section>
   );
 }

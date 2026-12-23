@@ -11,10 +11,10 @@ export function SiteNav({ language, signedIn }: { language: Language; signedIn: 
   const urdu = language === "ur";
   const home = path === "/";
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="site-shell py-3 sm:py-4">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+      <div className="site-shell py-1.5">
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2">
-          <Link href="/" className="inline-flex min-h-11 min-w-0 items-center gap-2.5 font-semibold text-brand">
+          <Link href="/" className="inline-flex min-h-11 min-w-0 items-center gap-2.5 font-display text-lg font-semibold text-foreground">
             <span aria-hidden="true" className="brand-mark" />
             <span>{urdu ? "مقصدِ زندگی" : "Purpose of Life"}</span>
           </Link>
