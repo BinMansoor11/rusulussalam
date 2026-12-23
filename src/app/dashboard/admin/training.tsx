@@ -11,7 +11,7 @@ import { SelectAll } from "./select-all";
 const text = {
   en: {
     assign: "Assign practice", help: "Each Da’ee gets a separate private practice chat with random questions. The free AI limit allows about 30 full chats a day.",
-    choose: "Choose Da’ee", all: "Select all", language: "Practice language", assigning: "Assigning…", soon: "coming soon",
+    choose: "Choose Da’ee", all: "Select all", language: "Practice language", assigning: "Assigning…", selfStarted: "started by the Da’ee",
     open: "Unfinished practice", none: "No approved Da’ee yet.", results: "Practice results", noResults: "No practice assigned yet.",
     view: "View chat", self: (count: number) => `${count} marked by the volunteer`,
     saved: (assigned: number, skipped: number) => `Practice assigned: ${assigned}.${skipped ? ` Skipped: ${skipped} (unfinished practice or not approved).` : ""}`,
@@ -19,7 +19,7 @@ const text = {
   },
   ur: {
     assign: "مشق تفویض کریں", help: "ہر داعی کو الگ نجی مشقی گفتگو اور مختلف سوالات ملتے ہیں۔ اے آئی کی مفت حد میں روزانہ تقریباً 30 مکمل گفتگو ہو سکتی ہیں۔",
-    choose: "داعی منتخب کریں", all: "سب منتخب کریں", language: "مشق کی زبان", assigning: "تفویض ہو رہی ہے…", soon: "جلد دستیاب",
+    choose: "داعی منتخب کریں", all: "سب منتخب کریں", language: "مشق کی زبان", assigning: "تفویض ہو رہی ہے…", selfStarted: "داعی نے خود شروع کی",
     open: "نامکمل مشق", none: "ابھی کوئی منظور شدہ داعی نہیں ہے۔", results: "مشق کے نتائج", noResults: "ابھی کوئی مشق تفویض نہیں ہوئی۔",
     view: "گفتگو دیکھیں", self: (count: number) => `${count} پر داعی نے خود نشان لگایا`,
     saved: (assigned: number, skipped: number) => `تفویض شدہ مشقیں: ${assigned}۔${skipped ? ` چھوڑے گئے: ${skipped} (نامکمل مشق یا غیر منظور شدہ)۔` : ""}`,
@@ -63,8 +63,7 @@ export async function TrainingAdmin({ client, language, notice, assigned, skippe
           <label className="text-sm font-medium">{copy.language}
             <select name="language" defaultValue="en" className="field">
               <option value="en" lang="en">{languageNames.en}</option>
-              {/* Enable after supabase/functions/training-bot/questions/ur.md is approved. */}
-              <option value="ur" disabled>{languageNames.ur} ({copy.soon})</option>
+              <option value="ur" lang="ur">{languageNames.ur}</option>
             </select>
           </label>
           <SubmitButton label={copy.assign} pendingLabel={copy.assigning} className="button" />
@@ -85,6 +84,7 @@ export async function TrainingAdmin({ client, language, notice, assigned, skippe
                 {session.status !== "assigned" && <span>{shared.score}: <bdi>{session.score} / {MAX_TRAINING_SCORE}</bdi></span>}
                 <span>{shared.answers(session.answers)}</span>
                 {session.self_marked > 0 && <span>{copy.self(session.self_marked)}</span>}
+                {session.self_started && <span>{copy.selfStarted}</span>}
                 <time dateTime={session.created_at}>{dateFormat.format(new Date(session.created_at))}</time>
               </p>
             </div>

@@ -1,6 +1,8 @@
 import type { Language, UserClient } from "./conversations";
 
 export const MAX_TRAINING_SCORE = 24;
+/** The database enforces this limit in start_my_training. */
+export const SELF_STARTS_PER_DAY = 2;
 export const trainingMarks = ["good", "partly", "poor"] as const;
 export type TrainingMark = typeof trainingMarks[number];
 
@@ -14,6 +16,7 @@ export type Training = {
   answers: number;
   created_at: string;
   completed_at: string | null;
+  self_started: boolean;
 };
 export type TrainingMessage = {
   id: number;
@@ -36,6 +39,13 @@ export type TrainingDashboard = {
 export async function getMyTraining(client: UserClient) {
   const { data, error } = await client.rpc("get_my_training");
   return error || !Array.isArray(data) ? null : data as Training[];
+}
+
+/** Null when "Practise again" does not apply: no practice yet, or one is unfinished. */
+export function selfStartsLeft(sessions: Training[], now = Date.now()) {
+  if (!sessions.length || sessions.some(session => session.status !== "completed")) return null;
+  const used = sessions.filter(session => session.self_started && Date.parse(session.created_at) > now - 86_400_000).length;
+  return Math.max(0, SELF_STARTS_PER_DAY - used);
 }
 
 /** Approved answers for the volunteer's own practice. The bot sends them only when they may be shown. */

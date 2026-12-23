@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/auth/actions";
 import { getMyConversations, type Language, type UserClient } from "@/lib/conversations";
-import { getMyTraining, MAX_TRAINING_SCORE } from "@/lib/training";
+import { getMyTraining, MAX_TRAINING_SCORE, selfStartsLeft } from "@/lib/training";
 import { parseVolunteerSettings } from "@/lib/volunteer";
 import { Avatar, EmptyState, Notice, PageHeading, Stat, StatusPill } from "@/app/ui/primitives";
 import { conversationCopy, languageNames } from "../conversations/copy";
@@ -10,7 +10,7 @@ import { getUnreadCounts, unreadLabel } from "../conversations/unread";
 import { StatusRefresh } from "../conversations/status-refresh";
 import { SubmitButton } from "../submit-button";
 import { trainingCopy } from "../training/copy";
-import { saveVolunteerSettings, setVolunteerLanguage } from "./actions";
+import { practiseAgain, saveVolunteerSettings, setVolunteerLanguage } from "./actions";
 import { volunteerCopy } from "./copy";
 
 const languages = ["en", "ur"] as const;
@@ -30,6 +30,7 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
     getUnreadCounts(client),
     getMyTraining(client),
   ]);
+  const startsLeft = training && selfStartsLeft(training);
   const settings = settingsResult.error ? null : parseVolunteerSettings(settingsResult.data);
   const active = conversations?.filter(chat => chat.status === "active" && chat.volunteerPublicId === publicId);
   return (
@@ -100,6 +101,19 @@ export async function VolunteerDashboard({ client, publicId, language, notice }:
                 ))}
               </ul>
             )}
+          {startsLeft === 0 ? <Notice className="mt-3">{practice.limit}</Notice> : startsLeft && (
+            <form action={practiseAgain} className="mt-3 space-y-3 border-t border-line pt-3">
+              <label className="block text-sm font-medium">{practice.language}
+                <select name="language" className="field" defaultValue={training?.[0].language}>
+                  {languages.map(option => <option key={option} value={option} lang={option}>{languageNames[option]}</option>)}
+                </select>
+              </label>
+              <SubmitButton label={practice.again} pendingLabel={practice.starting} className="button" />
+              <p className="text-sm text-muted">{practice.left(startsLeft)}</p>
+            </form>
+          )}
+          {notice === "practice-limit" && startsLeft !== 0 && <Notice className="mt-3" error>{practice.limit}</Notice>}
+          {notice === "practice-failed" && <Notice className="mt-3" error>{practice.againFailed}</Notice>}
         </section>
         <section className="panel">
           <h2 className="display-heading text-lg text-foreground">{copy.settings}</h2>

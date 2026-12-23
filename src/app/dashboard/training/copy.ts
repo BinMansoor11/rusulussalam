@@ -19,6 +19,8 @@ export const trainingCopy = {
     failed: "Something went wrong. Check your connection and try again.",
     loadFailed: "We couldn’t load the practice. Refresh and try again.",
     section: "Practice", none: "You have no practice chats.", open: "Open", continue: "Continue",
+    again: "Practise again", language: "Practice language", left: (count: number) => `You can start ${count} more in 24 hours.`,
+    limit: "You can start 2 practice chats in 24 hours. Please try again later.", againFailed: "We couldn’t start a new practice. Try again shortly.",
   },
   ur: {
     title: "مشقی گفتگو", back: "ڈیش بورڈ", bot: "مشقی مدعو", you: "داعی",
@@ -40,6 +42,8 @@ export const trainingCopy = {
     failed: "کچھ غلط ہو گیا۔ اپنا انٹرنیٹ دیکھیں اور دوبارہ کوشش کریں۔",
     loadFailed: "مشق لوڈ نہیں ہو سکی۔ تازہ کر کے دوبارہ کوشش کریں۔",
     section: "مشق", none: "آپ کی کوئی مشقی گفتگو نہیں ہے۔", open: "کھولیں", continue: "جاری رکھیں",
+    again: "دوبارہ مشق کریں", language: "مشق کی زبان", left: (count: number) => `آپ 24 گھنٹوں میں مزید ${count} شروع کر سکتے ہیں۔`,
+    limit: "آپ 24 گھنٹوں میں 2 مشقیں شروع کر سکتے ہیں۔ براہِ کرم بعد میں کوشش کریں۔", againFailed: "نئی مشق شروع نہیں ہو سکی۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔",
   },
 };
 

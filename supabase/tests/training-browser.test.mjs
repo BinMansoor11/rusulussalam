@@ -71,6 +71,18 @@ test("bulk practice assignment, manual marking, and admin results", { timeout: 1
       await volunteer.expect("document.querySelectorAll('details').length===4", "Final feedback missing");
       await volunteer.screenshot("training-finished");
 
+      await volunteer.navigate("/dashboard");
+      await volunteer.expect(volunteer.text("You can start 2 more in 24 hours."), "Practise again is missing");
+      await volunteer.screenshot("training-again");
+      await volunteer.evaluate("document.querySelector('select[name=language]').value='ur'");
+      await volunteer.press("Practise again");
+      await volunteer.expect(`location.pathname.startsWith('/dashboard/training/') && !!${volunteer.button("Start practice")}`, "New practice did not open");
+      await volunteer.press("Start practice");
+      await volunteer.expect(volunteer.text("السلام علیکم"), "Urdu practice did not start");
+      await volunteer.screenshot("training-urdu");
+      sql(`update public.training_sessions set status='completed', result='needs_time', completed_at=now()
+        where volunteer_id=(select id from auth.users where email='${emails[1]}') and status<>'completed'`);
+
       await admin.cdp("Page.bringToFront");
       await admin.navigate(page);
       await admin.expect(`${admin.text("The visitor needs time to think")} && ${admin.text("4 marked by the volunteer")}`, "Result missing");
