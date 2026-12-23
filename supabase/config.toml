@@ -24,3 +24,7 @@ enable_confirmations = false
 
 [realtime]
 enabled = true
+
+[functions.training-bot]
+verify_jwt = true
+static_files = ["./functions/training-bot/questions/*.md"]
