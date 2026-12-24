@@ -85,13 +85,13 @@ Open the staging alias in a signed-out browser and verify it requires Vercel acc
 
 ## Practice bot rollout after approval
 
-Use this section to add the practice bot to a hosted project that already runs the app. Follow the order: database, key, bot, then app. The current app keeps working after the database step because the two practice migrations only add tables and functions, and replace `purge_expired_data()`.
+Use this section to add the practice bot to a hosted project that already runs the app. Follow the order: database, key, bot, then app. The current app keeps working after the database step because the three new migrations only add tables and functions, replace existing functions without changing how they are called, and drop one unused index.
 
 **Know which project you are changing.** Each block below uses `$ref`. Copy it from **Project Settings → General** in the Supabase dashboard. If real visitors already use that project, it is production, whatever its name is. Create a separate staging project first, using [Owner setup](#owner-setup).
 
 ### 1. Check the target and make a backup
 
-Start Docker Desktop. Use a clean checkout of `feat/volunteer-practice-bot`. The backup contains private user data, so keep it outside the repository and do not share it.
+Start Docker Desktop. Use a clean checkout of `main` that contains the three files below. The backup contains private user data, so keep it outside the repository and do not share it.
 
 ```powershell
 $ref = 'REPLACE_WITH_PROJECT_REF'
@@ -106,12 +106,13 @@ pnpm dlx supabase@2.122.1 migration list --linked
 pnpm dlx supabase@2.122.1 db push --linked --skip-vault --dry-run
 ```
 
-Check that both backup files exist and are not empty. If the project already has the current app, the dry run must list exactly these two files:
+Check that both backup files exist and are not empty. If the project already has the current app, the dry run must list exactly these three files:
 
 - `20261223000000_training.sql`
 - `20261224000000_training_repeat_and_retention.sql`
+- `20261224000100_keep_waiting_requests_open.sql`
 
-A new, empty project lists all eight files. **Stop if you see anything else.** Older files in the list can mean the SQL was pasted by hand and never recorded. Running them again would fail.
+A new, empty project lists all nine files. **Stop if you see anything else.** Older files in the list can mean the SQL was pasted by hand and never recorded. Running them again would fail.
 
 ### 2. Update the database
 
